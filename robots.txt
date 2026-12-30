@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kitabtoon.pages.dev/sitemap.xml

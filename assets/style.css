@@ -137,11 +137,11 @@ footer{
 footer::before{
   content:""; position:absolute; inset:-24px; z-index:-2;
   background:url("owner.jpg") center 18%/cover no-repeat;
-  filter:blur(6px) brightness(.85) saturate(1.1);
+  filter:blur(2px) brightness(.95) saturate(1.1);
 }
 footer::after{
   content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(180deg,rgba(6,42,30,.38),rgba(4,30,21,.55));
+  background:linear-gradient(180deg,rgba(6,42,30,.25),rgba(4,30,21,.42));
 }
 .footer-inner{max-width:680px;margin:0 auto;
   display:flex;flex-direction:column;align-items:center}

@@ -184,7 +184,9 @@ fetch("data/meta.json")
     const pad = (n) => String(n).padStart(2, "0");
     const h12 = h % 12 || 12;
     const period = h < 12 ? "سهار" : "ماښام";
-    timeEl.textContent = faDigits(h12 + ":" + pad(m) + ":" + pad(s)) + " " + period;
+    /* each number isolated LTR so RTL text never scrambles digits/years */
+    const num = (v) => '<bdi dir="ltr">' + faDigits(v) + "</bdi>";
+    timeEl.innerHTML = num(h12 + ":" + pad(m) + ":" + pad(s)) + " " + period;
     $("hand-h").style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
     $("hand-m").style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
     $("hand-s").style.transform = `rotate(${s * 6}deg)`;
@@ -195,12 +197,13 @@ fetch("data/meta.json")
       "ps-AF-u-ca-" + cal, { timeZone: TZ, month: "long" }).format(now);
     const hijri = parts(now, "fa-AF-u-ca-islamic-nu-latn",
       { day: "numeric", year: "numeric" });
-    $("clock-shamsi").textContent = faDigits(p.day) + " " +
-      monthName("persian") + " " + faDigits(p.year) + " لمریز";
-    $("clock-hijri").textContent = faDigits(hijri.day) + " " +
-      monthName("islamic") + " " + faDigits(hijri.year) + " قمري";
-    $("clock-greg").textContent = faDigits(g.day) + " / " +
-      faDigits(g.month) + " / " + faDigits(g.year) + " میلادي";
+    /* clear order in every date: day, month, year, calendar name */
+    $("clock-shamsi").innerHTML = num(p.day) + " " +
+      monthName("persian") + " " + num(p.year) + " لمریز";
+    $("clock-hijri").innerHTML = num(hijri.day) + " " +
+      monthName("islamic") + " " + num(hijri.year) + " قمري";
+    $("clock-greg").innerHTML = num(g.day) + " " +
+      monthName("gregory") + " " + num(g.year) + " میلادي";
   }
   tick();
   setInterval(tick, 1000);

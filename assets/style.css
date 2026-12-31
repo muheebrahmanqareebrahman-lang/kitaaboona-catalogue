@@ -149,18 +149,25 @@ footer::after{
 .clockcal{
   position:relative;overflow:hidden;text-align:center;direction:ltr;
   width:min(100%,600px);margin:0 auto 1.1rem;
-  background:linear-gradient(165deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
-  border:1px solid rgba(232,207,122,.45);border-radius:20px;
+  background:
+    radial-gradient(120% 180% at 50% -40%,rgba(255,224,130,.28),transparent 55%),
+    linear-gradient(165deg,rgba(20,70,50,.55),rgba(6,35,24,.45) 55%,rgba(201,162,39,.14));
+  border:1px solid rgba(232,207,122,.65);border-radius:20px;
   padding:.3rem .7rem .38rem;backdrop-filter:blur(8px);
-  box-shadow:0 5px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.18);
+  box-shadow:0 6px 22px rgba(0,0,0,.32),0 0 26px rgba(212,175,55,.20),
+    inset 0 1px 0 rgba(255,240,190,.45),inset 0 -1px 0 rgba(201,162,39,.25);
   font-family:Georgia,"Times New Roman",serif;
 }
-.clockcal::before{content:"";position:absolute;inset:2px;border:1px solid rgba(201,162,39,.22);
+.clockcal::before{content:"";position:absolute;inset:2px;border:1px solid rgba(232,207,122,.35);
   border-radius:18px;pointer-events:none}
+.clockcal::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,236,170,.14) 48%,transparent 62%)}
 .clockcal-top{display:flex;align-items:center;gap:.9rem;justify-content:center;position:relative}
 .analog{position:relative;width:52px;height:52px;flex:none;border-radius:50%;
-  background:radial-gradient(circle at 50% 42%,#fffdf4,#f3e8c8 72%,#e5d29a);
-  border:2px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  background:radial-gradient(circle at 50% 38%,#fffef8,#f7ecc4 62%,#e0c878 100%);
+  border:2px solid #d4af37;
+  box-shadow:0 4px 14px rgba(0,0,0,.38),0 0 16px rgba(212,175,55,.45),
+    inset 0 0 0 2px rgba(255,250,220,.8),inset 0 -6px 12px rgba(160,120,20,.25)}
 .tick{position:absolute;background:var(--green-800);border-radius:3px}
 .t12{top:3px;left:50%;width:2px;height:6px;transform:translateX(-50%)}
 .t6{bottom:3px;left:50%;width:2px;height:6px;transform:translateX(-50%)}
@@ -172,14 +179,22 @@ footer::after{
 .hand-s{width:1px;height:22px;margin-left:-.5px;background:var(--gold)}
 .analog-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);
   border-radius:50%;background:var(--gold);border:1px solid var(--green-900)}
-.clock-time{font-size:2.6rem;font-weight:800;color:#fff;letter-spacing:.02em;
-  line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.45);
-  font-variant-numeric:tabular-nums;white-space:nowrap}
-.clock-sec{font-size:1.15rem;color:var(--gold-light);font-weight:700}
-.clock-period{font-size:1.3rem;color:var(--gold-light);font-weight:800;letter-spacing:.08em}
+.clock-time{font-size:2.6rem;font-weight:800;letter-spacing:.02em;
+  line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;
+  background:linear-gradient(180deg,#fff8d6 0%,#ffe98a 28%,#e8c84a 52%,#b8860b 78%,#f6d365 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(232,200,74,.45))}
+.clock-sec{font-size:1.15rem;font-weight:700;
+  background:linear-gradient(180deg,#fff3b0,#d4af37);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.clock-period{font-size:1.3rem;font-weight:800;letter-spacing:.08em;
+  background:linear-gradient(180deg,#fff3b0,#c9a227);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .clockcal-dates{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
   justify-content:center;direction:ltr;position:relative;
-  font-size:.8rem;color:#e8f2ec;line-height:1.35;margin-top:.05rem}
+  font-size:.8rem;color:#f3e9c8;line-height:1.35;margin-top:.05rem;
+  text-shadow:0 1px 6px rgba(0,0,0,.5);letter-spacing:.01em}
 .clockcal-dates>span{white-space:nowrap}
 .clock-weekday{color:var(--gold-light);font-weight:800}
 .clock-sep{color:var(--gold);opacity:.8;font-size:.75rem}

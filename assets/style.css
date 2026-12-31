@@ -220,3 +220,27 @@ footer::after{
   .clock-period{font-size:.85rem}
   .clockcal-dates{gap:.28rem}
 }
+
+/* ---------- below «نوي کتابونه» to page end: warm paper library ---------- */
+main{position:relative;z-index:0;padding-top:2rem}
+main::before{content:"";position:absolute;z-index:-1;top:0;bottom:-1rem;
+  left:50%;transform:translateX(-50%);width:100vw;
+  background:
+    radial-gradient(circle at 12% 0%,rgba(122,199,79,.16),transparent 34%),
+    radial-gradient(circle at 88% 6%,rgba(201,162,39,.14),transparent 30%),
+    linear-gradient(180deg,#f7f3e8 0,#f1ead9 55%,#e9dfc9 100%);
+  border-top:3px solid #7ac74f}
+.heading{margin:.2rem auto 1.5rem;text-align:center;border:0;padding:0;
+  font-size:clamp(1.9rem,6vw,2.6rem);color:#0b3d2e;line-height:1.45}
+.heading::after{content:"❦";display:block;margin-top:.15rem;
+  color:#7ac74f;font-size:1.25rem;line-height:1}
+.card{background:#fffdf7;border:1px solid #ddd2b8;border-radius:18px;
+  box-shadow:0 8px 22px rgba(80,64,30,.14)}
+.card:hover{box-shadow:0 14px 30px rgba(80,64,30,.22)}
+.book-num{color:#2e8b3a}
+.book-title{color:#123528}
+.book-author,.book-language{color:#6d6250}
+.cover-fallback{color:#eaf6df}
+.notfound{background:#fffdf7;color:#123528;border-color:#7ac74f}
+.btn-outline{color:#0b3d2e;border-color:#2e8b3a;background:rgba(255,253,247,.7)}
+footer{border-top:3px solid #7ac74f;margin-top:0}

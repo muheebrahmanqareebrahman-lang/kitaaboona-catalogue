@@ -12,6 +12,8 @@ const els = {
   heading: $("heading"), results: $("results"),
   notfound: $("notfound"), more: $("more"), updated: $("updated"),
   countNum: $("books-count-num"), globalLoader: $("global-loader"),
+  shelf: $("shelf"), viewGrid: $("view-grid"), viewShelf: $("view-shelf"),
+  themeToggle: $("theme-toggle"), themeIcon: $("theme-icon"),
 };
 
 let meta = null;
@@ -19,6 +21,7 @@ let allBooks = null;      // null until shards loaded
 let loadingShards = null; // in-flight promise
 let view = [];            // current result list
 let shown = 0;
+let viewMode = "grid";    // "grid" (default) or "shelf" (3D المارۍ)
 
 /* Loading: an open book, pages flipping over one by one (no text). */
 const BOOK_LOADER =
@@ -122,6 +125,74 @@ function card(b) {
   </a>`;
 }
 
+/* 3D shelf: the same shown books as upright spines on wooden
+   planks; clicking a spine opens that book in the channel,
+   exactly like clicking its card. */
+const SPINE_COLORS = ["#0b3d2e", "#14532d", "#5c4033", "#7a2e2e",
+  "#1e3a5f", "#3d405b", "#6b4e16", "#264653", "#582f0e", "#283618"];
+function spine(b) {
+  const [n, t, a, , m] = b;
+  let h = n;
+  for (const ch of String(t)) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  const color = SPINE_COLORS[h % SPINE_COLORS.length];
+  const height = 205 + (h % 4) * 14;
+  const width = 52 + (h % 3) * 7;
+  const label = esc(t) + (a ? " — " + esc(a) : "");
+  return `<a class="shelf-book" href="${CHANNEL}${m}" target="_blank"
+    rel="noopener" title="${label}" aria-label="${label}"
+    style="background:linear-gradient(180deg,${color},#111827);
+    height:${height}px;width:${width}px"><span>${esc(t)}</span></a>`;
+}
+function renderShelf() {
+  if (!els.shelf) return;
+  const books = view.slice(0, shown);
+  let html = "";
+  for (let i = 0; i < books.length; i += 12) {
+    html += '<div class="shelf-row">' +
+      books.slice(i, i + 12).map(spine).join("") +
+      '</div><div class="shelf-plank" aria-hidden="true"></div>';
+  }
+  els.shelf.innerHTML = html;
+}
+function setViewMode(mode) {
+  viewMode = mode;
+  const shelf = mode === "shelf";
+  els.results.hidden = shelf;
+  if (els.shelf) els.shelf.hidden = !shelf;
+  els.viewGrid.classList.toggle("active", !shelf);
+  els.viewShelf.classList.toggle("active", shelf);
+  els.viewGrid.setAttribute("aria-pressed", String(!shelf));
+  els.viewShelf.setAttribute("aria-pressed", String(shelf));
+  if (shelf) renderShelf();
+}
+if (els.viewGrid && els.viewShelf) {
+  els.viewGrid.addEventListener("click", () => setViewMode("grid"));
+  els.viewShelf.addEventListener("click", () => setViewMode("shelf"));
+}
+
+/* Dark/light: default is the approved dark design; light makes
+   the whole page light. Choice is remembered on this device. */
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  if (els.themeIcon) els.themeIcon.textContent =
+    theme === "light" ? "🌙" : "☀️";
+  if (els.themeToggle) els.themeToggle.setAttribute(
+    "aria-pressed", String(theme === "light"));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content",
+    theme === "light" ? "#f7f3e8" : "#0a100d");
+}
+applyTheme(document.documentElement.getAttribute("data-theme") === "light"
+  ? "light" : "dark");
+if (els.themeToggle) {
+  els.themeToggle.addEventListener("click", () => {
+    const next = document.documentElement
+      .getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { localStorage.setItem("kitabtoon-theme", next); } catch (e) {}
+  });
+}
+
 function render(reset) {
   if (reset) { shown = 0; els.results.innerHTML = ""; }
   const slice = view.slice(shown, shown + PAGE);
@@ -129,6 +200,7 @@ function render(reset) {
   shown += slice.length;
   els.more.hidden = shown >= view.length;
   els.notfound.hidden = view.length > 0;
+  if (viewMode === "shelf") renderShelf();
 }
 
 function showNewest() {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ps" dir="rtl">
+<html lang="ps" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,10 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261231headingminimal">
+<script>try{var t=localStorage.getItem("kitabtoon-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css?v=20270101themeshelf">
 </head>
 <body>
 <header class="hero">
+  <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="د شپې/ورځې حالت" title="د شپې/ورځې حالت"
+          aria-pressed="false"><span id="theme-icon" aria-hidden="true">☀️</span></button>
    <aside class="clockcal" dir="ltr" aria-label="Clock and calendar">
      <div class="clockcal-top">
        <div class="analog" aria-hidden="true">
@@ -60,7 +64,12 @@
 
 <main>
   <h2 id="heading" class="heading">نوي کتابونه</h2>
+  <div class="view-toggle" role="group" aria-label="د ښودلو بڼه">
+    <button id="view-grid" class="view-btn active" type="button" aria-pressed="true">کتابونه</button>
+    <button id="view-shelf" class="view-btn" type="button" aria-pressed="false">۳D المارۍ</button>
+  </div>
   <section id="results" class="grid" aria-live="polite"></section>
+  <section id="shelf" class="shelf-view" aria-live="polite" hidden></section>
 
   <div id="notfound" class="notfound" hidden>
     <p>دا کتاب لا په چینل کې نشته — دلته یې وغواړه</p>
@@ -84,6 +93,6 @@
 </footer>
 
 <div id="global-loader" class="global-loader" hidden role="status" aria-label="کتابونه بارېږي"><span class="book-loader" aria-hidden="true"><span class="book-glow"></span><span class="book-scene"><span class="book-cover"></span><span class="book-block"><span class="static-page page-left"></span><span class="static-page page-right"></span><span class="flip-sheet sheet-1"><i></i></span><span class="flip-sheet sheet-2"><i></i></span><span class="flip-sheet sheet-3"><i></i></span><span class="book-spine"></span></span></span><span class="book-shadow"></span></span></div>
-<script src="assets/app.js?v=20261231countcloser"></script>
+<script src="assets/app.js?v=20270101themeshelf"></script>
 </body>
 </html>

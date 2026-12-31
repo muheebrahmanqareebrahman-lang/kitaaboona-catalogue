@@ -186,7 +186,7 @@ footer::after{
 .clock-side{display:inline-flex;flex-direction:column;justify-content:center;
   align-items:flex-start;line-height:1.08}
 .clock-weekday{color:#ffffff;font-weight:800;font-size:.64rem;
-  letter-spacing:.07em;text-transform:uppercase}
+  letter-spacing:.07em;text-transform:uppercase;transform:translateY(3px);margin-bottom:-3px}
 .clock-secperiod{white-space:nowrap}
 .clock-sec{font-size:.95rem;font-weight:700;color:#cfe8da}
 .clock-period{font-size:1rem;font-weight:800;letter-spacing:.08em;color:#ffffff}

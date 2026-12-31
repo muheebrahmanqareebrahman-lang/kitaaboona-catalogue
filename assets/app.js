@@ -159,12 +159,14 @@ fetch("data/meta.json")
     els.status.textContent = "کتابونه بار نه شول، بیا هڅه وکړه.";
   });
 
-/* ---------- live Kabul clock + Shamsi calendar ---------- */
+/* ---------- live clock + calendar (English, clock large on top) ---------- */
 (function clockCalendar() {
   const timeEl = $("clock-time");
   if (!timeEl) return;
   const TZ = "Asia/Kabul";
-  const faDigits = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const SOLAR_MONTHS = ["Wray", "Ghwai", "Ghbargolai", "Changaash",
+    "Zmarai", "Wazhai", "Tala", "Laram", "Lindai", "Marghumi",
+    "Salwagha", "Kab"];
   const parts = (date, locale, opts) => {
     const out = {};
     for (const p of new Intl.DateTimeFormat(locale,
@@ -173,37 +175,36 @@ fetch("data/meta.json")
     }
     return out;
   };
-  const persian = (date) => parts(date, "fa-AF-u-ca-persian-nu-latn",
-    { day: "numeric", month: "numeric", year: "numeric" });
   function tick() {
     const now = new Date();
-    const g = parts(now, "en-GB-u-nu-latn", { year: "numeric", month: "numeric",
+    const g = parts(now, "en-GB", { year: "numeric", month: "numeric",
       day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
       hourCycle: "h23" });
     const h = +g.hour % 24, m = +g.minute, s = +g.second;
     const pad = (n) => String(n).padStart(2, "0");
     const h12 = h % 12 || 12;
-    const period = h < 12 ? "سهار" : "ماښام";
-    /* each number isolated LTR so RTL text never scrambles digits/years */
-    const num = (v) => '<bdi dir="ltr">' + faDigits(v) + "</bdi>";
-    timeEl.innerHTML = num(h12 + ":" + pad(m) + ":" + pad(s)) + " " + period;
+    const period = h < 12 ? "AM" : "PM";
+    timeEl.innerHTML = h12 + ":" + pad(m) +
+      '<span class="clock-sec">:' + pad(s) + "</span> " +
+      '<span class="clock-period">' + period + "</span>";
     $("hand-h").style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
     $("hand-m").style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
     $("hand-s").style.transform = `rotate(${s * 6}deg)`;
-    const p = persian(now);
-    $("clock-weekday").textContent = new Intl.DateTimeFormat("ps-AF",
+    const p = parts(now, "en-u-ca-persian",
+      { day: "numeric", month: "numeric", year: "numeric" });
+    const hijri = parts(now, "en-u-ca-islamic",
+      { day: "numeric", month: "long", year: "numeric" });
+    const gregMonth = new Intl.DateTimeFormat("en",
+      { timeZone: TZ, month: "long" }).format(now);
+    $("clock-weekday").textContent = new Intl.DateTimeFormat("en",
       { timeZone: TZ, weekday: "long" }).format(now);
-    const monthName = (cal) => new Intl.DateTimeFormat(
-      "ps-AF-u-ca-" + cal, { timeZone: TZ, month: "long" }).format(now);
-    const hijri = parts(now, "fa-AF-u-ca-islamic-nu-latn",
-      { day: "numeric", year: "numeric" });
-    /* clear order in every date: day, month, year, calendar name */
-    $("clock-shamsi").innerHTML = num(p.day) + " " +
-      monthName("persian") + " " + num(p.year) + " لمریز";
-    $("clock-hijri").innerHTML = num(hijri.day) + " " +
-      monthName("islamic") + " " + num(hijri.year) + " قمري";
-    $("clock-greg").innerHTML = num(g.day) + " " +
-      monthName("gregory") + " " + num(g.year) + " میلادي";
+    /* dates in order below the clock: weekday, Solar, Hijri, Gregorian */
+    $("clock-shamsi").textContent =
+      p.day + " " + SOLAR_MONTHS[+p.month - 1] + " " + p.year + " Solar";
+    $("clock-hijri").textContent =
+      hijri.day + " " + hijri.month + " " + hijri.year + " Hijri";
+    $("clock-greg").textContent =
+      g.day + " " + gregMonth + " " + g.year;
   }
   tick();
   setInterval(tick, 1000);

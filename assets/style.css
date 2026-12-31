@@ -253,3 +253,14 @@ main, footer{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",Tahoma,sans-
 .book-author,.book-language{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;line-height:1.7}
 .cover-fallback,.notfound,.btn-outline,footer .btn{font-family:"El Messiri","Amiri",serif}
 .footer-text{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;line-height:1.9}
+
+/* Pashto Bahij for the three footer buttons */
+@font-face{
+  font-family:"Bahij Helvetica Neue 75 Bold";
+  src:url("https://rtlfonts.com/fonts/bahij-helvetica-neue/Bahij-Helvetica-Neue-75-Bold_rtlfonts.com.woff2") format("woff2");
+  font-weight:400 800; font-display:swap;
+}
+footer .btn-join, footer .btn-bot{
+  font-family:"Bahij Helvetica Neue 75 Bold","Baloo Bhaijaan 2",
+    "Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+}

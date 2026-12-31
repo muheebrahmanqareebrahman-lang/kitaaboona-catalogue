@@ -290,28 +290,30 @@ footer .btn-join:active, footer .btn-bot:active{transform:none}
 .card .cover{filter:brightness(.96) saturate(.96)}
 .notfound{background:#f2ead8}
 
-/* ---------- loading: minimalist line book, page flips over centre ---------- */
+/* ---------- loading: open book, thick outline, text lines, page curling over ---------- */
 .status:has(.book-loader){
-  min-height:104px;margin-top:.1rem;
+  min-height:168px;margin-top:.1rem;
   display:flex;align-items:center;justify-content:center;
 }
 .book-loader{display:block;line-height:0}
-.book-loader svg{display:block;max-width:70vw;height:auto}
+.book-loader svg{display:block;max-width:74vw;height:auto;overflow:visible}
 .book-loader .flip-page{
   transform-box:view-box;
-  transform-origin:120px 76px;
+  transform-origin:130px 103px;
   opacity:0;
-  animation:line-page-flip 2.4s cubic-bezier(.45,.05,.35,1) infinite;
+  animation:sample-page-flip 2.7s cubic-bezier(.45,.05,.35,1) infinite;
+  will-change:transform,opacity;
 }
-.book-loader .p2{animation-delay:.8s}
-.book-loader .p3{animation-delay:1.6s}
-@keyframes line-page-flip{
-  0%{transform:rotate(0deg);opacity:0}
-  10%{opacity:1}
-  45%{transform:rotate(-84deg);opacity:1}
-  58%{transform:rotate(-99deg);opacity:1}
-  92%{transform:rotate(-180deg);opacity:1}
-  100%{transform:rotate(-180deg);opacity:0}
+.book-loader .p2{animation-delay:.9s}
+.book-loader .p3{animation-delay:1.8s}
+@keyframes sample-page-flip{
+  0%{transform:scaleX(1) skewY(0deg) translateY(0);opacity:0}
+  8%{transform:scaleX(1) skewY(0deg) translateY(0);opacity:1}
+  34%{transform:scaleX(.52) skewY(-5deg) translateY(-7px);opacity:1}
+  50%{transform:scaleX(.05) skewY(-8deg) translateY(-11px);opacity:1}
+  66%{transform:scaleX(-.52) skewY(5deg) translateY(-7px);opacity:1}
+  92%{transform:scaleX(-1) skewY(0deg) translateY(0);opacity:1}
+  100%{transform:scaleX(-1) skewY(0deg) translateY(0);opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
   .book-loader .flip-page{display:none}

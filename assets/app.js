@@ -184,9 +184,15 @@ fetch("data/meta.json")
     const pad = (n) => String(n).padStart(2, "0");
     const h12 = h % 12 || 12;
     const period = h < 12 ? "AM" : "PM";
-    timeEl.innerHTML = h12 + ":" + pad(m) +
+    const weekday = new Intl.DateTimeFormat("en",
+      { timeZone: TZ, weekday: "long" }).format(now);
+    /* big HH:MM, with the day in the small space above the small seconds/PM */
+    timeEl.innerHTML = '<span class="clock-big">' + h12 + ":" + pad(m) + "</span>" +
+      '<span class="clock-side">' +
+      '<span class="clock-weekday">' + weekday + "</span>" +
+      '<span class="clock-secperiod">' +
       '<span class="clock-sec">:' + pad(s) + "</span> " +
-      '<span class="clock-period">' + period + "</span>";
+      '<span class="clock-period">' + period + "</span></span></span>";
     $("hand-h").style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
     $("hand-m").style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
     $("hand-s").style.transform = `rotate(${s * 6}deg)`;
@@ -196,9 +202,7 @@ fetch("data/meta.json")
       { day: "numeric", month: "long", year: "numeric" });
     const gregMonth = new Intl.DateTimeFormat("en",
       { timeZone: TZ, month: "long" }).format(now);
-    $("clock-weekday").textContent = new Intl.DateTimeFormat("en",
-      { timeZone: TZ, weekday: "long" }).format(now);
-    /* dates in order below the clock: weekday, Solar, Hijri, Gregorian */
+    /* dates in order below the clock: Solar, Hijri, Gregorian */
     $("clock-shamsi").textContent =
       p.day + " " + SOLAR_MONTHS[+p.month - 1] + " " + p.year + " Solar";
     $("clock-hijri").textContent =

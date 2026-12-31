@@ -1,0 +1,279 @@
+:root{
+  --green-900:#06231a; --green-800:#0b3d2e; --green-700:#10503c;
+  --gold:#7ac74f; --gold-light:#a5dd85; --cream:#1c2b22;
+  --ink:#f4faf6; --muted:#bcd2c4; --card:#2a3f33;
+  --panel:#24382d; --panel-2:#30493a; --green:#7ac74f;
+  --shadow:0 6px 24px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  /* below the near-black hero: slightly lighter dark so books stand out */
+  background:linear-gradient(180deg,#22362a 0,#1c2b22 420px,#1a2820 100%);
+  font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",
+    "Noto Nastaliq Urdu","Segoe UI",Tahoma,Arial,sans-serif;
+  font-weight:500; line-height:1.9;
+}
+a{text-decoration:none}
+::selection{background:#7ac74f;color:#0b120e}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(circle at 15% 20%, rgba(122,199,79,.14), transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(122,199,79,.10), transparent 40%),
+    linear-gradient(160deg, #14201a, #0b120e 55%, #070b09);
+  color:#fff; text-align:center;
+  padding:1.1rem 1rem 0;
+}
+.hero-inner{max-width:760px;margin:0 auto}
+.hero-main{min-width:0}
+
+.ornament{color:var(--green);font-size:1.6rem;line-height:1}
+/* preview3: logo straddles the green/white boundary, search below */
+.logo-boundary{position:relative;z-index:2;display:flex;justify-content:center;
+  margin-top:.6rem;transform:translateY(50%)}
+.site-logo{display:block;width:124px;height:124px;margin:0 auto;border-radius:50%;
+  border:4px solid #fff;background:#fff;box-shadow:0 6px 22px rgba(6,35,26,.30)}
+.search-section{max-width:760px;margin:0 auto;padding:calc(62px + 1.3rem) 1rem 0}
+.search-section .status{color:var(--gold-light);text-align:center;font-weight:600}
+.hero h1{
+  margin:.5rem 0 0; font-size:clamp(2.6rem,9vw,4.4rem);
+  font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  font-weight:800; color:#7ac74f; line-height:1.35;
+  text-shadow:0 2px 18px rgba(122,199,79,.25);
+}
+.site-name-sub{
+  margin:-.2rem 0 .2rem;
+  font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  font-weight:700; color:#e9f2ec;
+  font-size:clamp(1.05rem,3.6vw,1.4rem); line-height:1.5;
+  letter-spacing:.02em;
+}
+.subtitle{
+  margin:.4rem auto .4rem; max-width:620px;
+  color:#e9f2ec; font-size:clamp(1rem,3.4vw,1.15rem);
+}
+.searchbox{
+  display:flex; align-items:center; gap:.4rem;
+  background:var(--panel); border-radius:999px; padding:.35rem .9rem;
+  box-shadow:var(--shadow); border:2px solid var(--green);
+}
+.search-icon{width:22px;height:22px;fill:var(--green);flex:none}
+.searchbox input{
+  flex:1; border:0; outline:0; background:transparent;
+  font:inherit; font-weight:600; font-size:1.1rem; color:var(--ink);
+  padding:.45rem 0; min-width:0;
+}
+.searchbox input::placeholder{color:var(--muted)}
+#clear{
+  border:0; background:var(--panel-2); color:var(--muted);
+  width:34px;height:34px;border-radius:50%;cursor:pointer;
+  font-size:1rem; flex:none;
+}
+.status{min-height:1.6em;margin:.7rem 0 0;color:var(--gold-light);
+  font-size:.95rem}
+/* ---------- results ---------- */
+main{max-width:1180px;margin:0 auto;padding:1.4rem 1rem 2rem}
+.heading{
+  margin:.2rem 0 1rem; font-size:1.6rem; color:var(--green);
+  font-weight:800; line-height:1.5;
+  border-inline-start:5px solid var(--green); padding-inline-start:.6rem;
+}
+.grid{
+  display:grid; gap:1rem;
+  grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+}
+@media (min-width:760px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+}
+.card{
+  background:var(--card); border-radius:14px; overflow:hidden;
+  box-shadow:0 4px 16px rgba(0,0,0,.40);
+  display:flex; flex-direction:column;
+  transition:transform .15s ease, box-shadow .15s ease;
+  border:1px solid rgba(122,199,79,.38);
+  text-decoration:none; color:inherit; cursor:pointer;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cover{
+  aspect-ratio:3/4; width:100%; object-fit:cover; display:block;
+  background:linear-gradient(150deg,var(--green-700),var(--green-900));
+}
+.cover-fallback{
+  aspect-ratio:3/4; display:flex; align-items:center;
+  justify-content:center; text-align:center; padding:1rem;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(201,162,39,.28), transparent 55%),
+    linear-gradient(150deg,var(--green-700),var(--green-900));
+  color:var(--gold-light); font-size:1.05rem; font-weight:700;
+  border-bottom:3px solid var(--green);
+}
+.card-body{padding:.7rem .85rem .9rem;display:flex;
+  flex-direction:column;gap:.15rem;flex:1}
+.book-num{color:var(--green);font-size:.85rem;font-weight:800}
+.book-title{margin:0;font-size:1.02rem;line-height:1.7;
+  color:var(--ink);font-weight:700;line-height:1.65}
+.book-meta{display:flex;flex-direction:column;gap:0;margin-top:.1rem}
+.book-author,.book-language{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
+
+/* ---------- buttons / not found / footer ---------- */
+.btn{
+  display:inline-block; border-radius:999px; cursor:pointer;
+  font:inherit; font-weight:800; padding:.55rem 1.9rem;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--green);color:#0b120e;
+  box-shadow:0 4px 16px rgba(122,199,79,.35)}
+.btn-outline{background:transparent;color:var(--green);
+  border:2px solid var(--green)}
+.btn-join{background:var(--green);color:#0b120e;
+  font-size:1.15rem;padding:.7rem 3rem;
+  box-shadow:0 6px 20px rgba(122,199,79,.40)}
+.btn-bot{background:transparent;color:#fff;
+  border:2px solid var(--green);color:var(--gold-light);margin-top:.8rem}
+.notfound{
+  text-align:center; background:var(--panel); border:2px dashed var(--green);
+  border-radius:16px; padding:2rem 1rem; margin:1rem auto;
+  max-width:560px; font-size:1.1rem;
+}
+.more-wrap{text-align:center;margin-top:1.6rem}
+footer{
+  position:relative; overflow:hidden; isolation:isolate;
+  background:linear-gradient(180deg,#101a14,#070b09);
+  color:#e9f2ec; text-align:center; padding:2.4rem 1rem 2rem;
+  border-top:4px solid var(--green); margin-top:1rem;
+}
+footer::before{
+  content:""; position:absolute; inset:-24px; z-index:-2;
+  background:url("owner.jpg") center 18%/cover no-repeat;
+  filter:blur(2px) brightness(.95) saturate(1.1);
+}
+footer::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(180deg,rgba(7,11,9,.45),rgba(7,11,9,.68));
+}
+.footer-inner{max-width:680px;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center}
+.footer-text{font-size:1.05rem;margin:1rem 0 1.6rem}
+.updated{color:var(--muted);font-size:.85rem;margin-top:1.6rem}
+
+/* ---------- clock + calendar (small bar, top, English) ---------- */
+.clockcal{
+  position:relative;overflow:hidden;text-align:center;direction:ltr;
+  width:min(100%,560px);margin:0 auto .8rem;
+  background:
+    radial-gradient(120% 180% at 50% -40%,rgba(255,255,255,.14),transparent 55%),
+    linear-gradient(165deg,rgba(16,80,60,.55),rgba(6,35,26,.50) 60%,rgba(11,61,46,.40));
+  border:1px solid rgba(255,255,255,.28);border-radius:14px;
+  padding:.14rem .5rem .18rem;backdrop-filter:blur(8px);
+  box-shadow:0 6px 22px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.10);
+  font-family:Georgia,"Times New Roman",serif;
+}
+.clockcal::before{content:"";position:absolute;inset:1px;border:1px solid rgba(255,255,255,.12);
+  border-radius:13px;pointer-events:none}
+.clockcal::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.10) 48%,transparent 62%)}
+.clockcal-top{display:flex;align-items:center;gap:.6rem;justify-content:center;position:relative}
+.analog{position:relative;width:42px;height:42px;flex:none;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#ffffff,#eef5f0 62%,#d7e8dd 100%);
+  border:1.5px solid rgba(255,255,255,.85);
+  box-shadow:0 4px 14px rgba(0,0,0,.32),
+    inset 0 0 0 2px rgba(255,255,255,.8),inset 0 -6px 12px rgba(11,61,46,.18)}
+.tick{position:absolute;background:var(--green-800);border-radius:3px}
+.t12{top:3px;left:50%;width:2px;height:6px;transform:translateX(-50%)}
+.t6{bottom:3px;left:50%;width:2px;height:6px;transform:translateX(-50%)}
+.t3{right:3px;top:50%;width:6px;height:2px;transform:translateY(-50%)}
+.t9{left:3px;top:50%;width:6px;height:2px;transform:translateY(-50%)}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px;background:var(--green-900)}
+.hand-h{width:3px;height:11px;margin-left:-1.5px}
+.hand-m{width:2px;height:16px;margin-left:-1px;background:var(--green-700)}
+.hand-s{width:1px;height:18px;margin-left:-.5px;background:#2e8b6a}
+.analog-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);
+  border-radius:50%;background:var(--green-800);border:1px solid #fff}
+.clock-time{font-size:2.25rem;font-weight:800;letter-spacing:.02em;
+  line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;
+  color:#ffffff;display:inline-flex;align-items:center;gap:.16rem;
+  text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.clock-side{display:inline-flex;flex-direction:column;justify-content:center;
+  align-items:flex-start;line-height:1.08}
+.clock-weekday{color:#ffffff;font-weight:800;font-size:.64rem;
+  letter-spacing:.07em;text-transform:uppercase;transform:translateY(3px);margin-bottom:-3px}
+.clock-secperiod{white-space:nowrap}
+.clock-sec{font-size:.95rem;font-weight:700;color:#cfe8da}
+.clock-period{font-size:1rem;font-weight:800;letter-spacing:.08em;color:#ffffff}
+.clockcal-dates{display:flex;align-items:center;gap:.4rem;flex-wrap:nowrap;white-space:nowrap;
+  justify-content:center;direction:ltr;position:relative;
+  font-size:clamp(.58rem,2.6vw,.78rem);color:#e6f2eb;line-height:1.25;margin-top:0;
+  text-shadow:0 1px 6px rgba(0,0,0,.45);letter-spacing:.01em}
+.clockcal-dates>span{white-space:nowrap}
+.clock-sep{color:#9fc9b4;opacity:.9;font-size:.75rem}
+@media (max-width:560px){
+  .clockcal{border-radius:13px;padding:.12rem .35rem .16rem}
+  .analog{width:34px;height:34px}
+  .clock-time{font-size:1.9rem}
+  .clock-weekday{font-size:.55rem}
+  .clock-sec{font-size:.8rem}
+  .clock-period{font-size:.85rem}
+  .clockcal-dates{gap:.28rem}
+}
+
+/* ---------- below «نوي کتابونه» to page end: warm paper library ---------- */
+main{position:relative;z-index:0;padding-top:2rem}
+main::before{content:"";position:absolute;z-index:-1;top:0;bottom:-1rem;
+  left:50%;transform:translateX(-50%);width:100vw;
+  background:
+    radial-gradient(circle at 12% 0%,rgba(122,199,79,.16),transparent 34%),
+    radial-gradient(circle at 88% 6%,rgba(201,162,39,.14),transparent 30%),
+    linear-gradient(180deg,#f7f3e8 0,#f1ead9 55%,#e9dfc9 100%);
+  border-top:3px solid #7ac74f}
+.heading{margin:.2rem auto 1.5rem;text-align:center;border:0;padding:0;
+  font-size:clamp(1.9rem,6vw,2.6rem);color:#0b3d2e;line-height:1.45}
+.heading::after{content:"❦";display:block;margin-top:.15rem;
+  color:#7ac74f;font-size:1.25rem;line-height:1}
+.card{background:#fffdf7;border:1px solid #ddd2b8;border-radius:18px;
+  box-shadow:0 8px 22px rgba(80,64,30,.14)}
+.card:hover{box-shadow:0 14px 30px rgba(80,64,30,.22)}
+.book-num{color:#2e8b3a}
+.book-title{color:#123528}
+.book-author,.book-language{color:#6d6250}
+.cover-fallback{color:#eaf6df}
+.notfound{background:#fffdf7;color:#123528;border-color:#7ac74f}
+.btn-outline{color:#0b3d2e;border-color:#2e8b3a;background:rgba(255,253,247,.7)}
+footer{border-top:3px solid #7ac74f;margin-top:0}
+
+/* ---------- below «نوي کتابونه» trial 2: deep indigo + amber, Nastaliq ---------- */
+main::before{
+  background:
+    radial-gradient(circle at 15% 0%,rgba(245,197,66,.18),transparent 36%),
+    radial-gradient(circle at 85% 4%,rgba(96,165,250,.20),transparent 34%),
+    linear-gradient(180deg,#131c3a 0,#101730 55%,#0c1226 100%);
+  border-top:3px solid #f5c542}
+main, footer{
+  font-family:"Noto Nastaliq Urdu","Amiri","Noto Naskh Arabic",Tahoma,serif}
+.heading{color:#f5c542;font-weight:700;letter-spacing:.01em;
+  text-shadow:0 2px 16px rgba(245,197,66,.30)}
+.heading::after{content:"✦ ✦ ✦";color:#f5c542;font-size:.85rem;letter-spacing:.5em}
+.card{background:linear-gradient(165deg,#1d2952,#162040);
+  border:1px solid rgba(245,197,66,.45);border-radius:20px;
+  box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.card:hover{box-shadow:0 16px 34px rgba(0,0,0,.55);
+  border-color:rgba(245,197,66,.85)}
+.book-num{color:#f5c542}
+.book-title{color:#ffffff;font-weight:600;line-height:2}
+.book-author,.book-language{color:#c3cdea;line-height:2}
+.cover-fallback{background:
+    radial-gradient(circle at 50% 30%,rgba(245,197,66,.30),transparent 55%),
+    linear-gradient(150deg,#24356e,#101730);
+  color:#ffe9a8;border-bottom:3px solid #f5c542}
+.notfound{background:#162040;color:#fff;border-color:#f5c542}
+.btn-outline{color:#ffe9a8;border-color:#f5c542;background:rgba(22,32,64,.7)}
+footer{border-top:3px solid #f5c542}
+footer .ornament{color:#f5c542}
+footer .btn-join{background:#f5c542;color:#131c3a;
+  box-shadow:0 6px 20px rgba(245,197,66,.40)}
+footer .btn-bot{border-color:#f5c542;color:#ffe9a8}
+footer .updated{color:#c3cdea}

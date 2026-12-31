@@ -13,17 +13,6 @@ const els = {
   notfound: $("notfound"), more: $("more"), updated: $("updated"),
 };
 
-/* Language filter (only reliable languages are in the data). */
-const langSel = document.createElement("select");
-langSel.id = "lang-filter";
-langSel.className = "lang-filter";
-langSel.setAttribute("aria-label", "ژبه وټاکه");
-langSel.innerHTML = `<option value="">ټولې ژبې</option>` +
-  ["پښتو", "دري", "فارسي", "عربي", "انګلیسي", "اردو", "کوردي"]
-    .map((l) => `<option value="${l}">${l}</option>`).join("");
-document.querySelector(".searchbox")
-  .insertAdjacentElement("afterend", langSel);
-
 let meta = null;
 let allBooks = null;      // null until shards loaded
 let loadingShards = null; // in-flight promise
@@ -81,23 +70,10 @@ function render(reset) {
   els.notfound.hidden = view.length > 0;
 }
 
-function langOk(b) {
-  return !langSel.value || (b[3] && b[3].includes(langSel.value));
-}
-
-async function showNewest() {
-  if (!langSel.value) {
-    view = meta.newest;
-    els.heading.textContent = "نوي کتابونه";
-    els.status.textContent = "";
-    render(true);
-    return;
-  }
-  const books = await loadShards();
-  view = books.filter(langOk).slice().reverse();
-  els.heading.textContent = "کتابونه په ژبه: " + langSel.value;
-  els.status.textContent =
-    view.length.toLocaleString("en") + " کتابونه";
+function showNewest() {
+  view = meta.newest;
+  els.heading.textContent = "نوي کتابونه";
+  els.status.textContent = "";
   render(true);
 }
 
@@ -146,7 +122,6 @@ async function search(raw) {
   const tokens = raw.trim().split(/\s+/).map(norm).filter(Boolean);
   const hits = [];
   for (const b of books) {
-    if (!langOk(b)) continue;
     const s = score(b, q, tokens.length ? tokens : [q]);
     if (s > 0) hits.push([s, b]);
   }
@@ -172,7 +147,6 @@ els.clear.addEventListener("click", () => {
   els.q.focus();
 });
 els.more.addEventListener("click", () => render(false));
-langSel.addEventListener("change", () => search(els.q.value));
 
 fetch("data/meta.json")
   .then((r) => r.json())

@@ -17,9 +17,9 @@ a{text-decoration:none}
 /* ---------- hero ---------- */
 .hero{
   background:
-    radial-gradient(circle at 15% 20%, rgba(201,162,39,.20), transparent 42%),
-    radial-gradient(circle at 85% 10%, rgba(201,162,39,.14), transparent 40%),
-    linear-gradient(160deg, var(--green-700), var(--green-800) 55%, var(--green-900));
+    radial-gradient(circle at 15% 20%, rgba(122,199,79,.14), transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(122,199,79,.10), transparent 40%),
+    linear-gradient(160deg, #14201a, #0b120e 55%, #070b09);
   color:#fff; text-align:center;
   padding:1.1rem 1rem 0;
 }
@@ -35,9 +35,17 @@ a{text-decoration:none}
 .search-section{max-width:760px;margin:0 auto;padding:calc(62px + 1.3rem) 1rem 0}
 .search-section .status{color:var(--green-700);text-align:center}
 .hero h1{
-  margin:.4rem 0 .2rem; font-size:clamp(2rem,7vw,3.2rem);
-  font-weight:700; color:#fff;
-  text-shadow:0 2px 14px rgba(0,0,0,.35);
+  margin:.5rem 0 0; font-size:clamp(2.6rem,9vw,4.4rem);
+  font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  font-weight:800; color:#7ac74f; line-height:1.35;
+  text-shadow:0 2px 18px rgba(122,199,79,.25);
+}
+.site-name-sub{
+  margin:-.2rem 0 .2rem;
+  font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  font-weight:700; color:#e9f2ec;
+  font-size:clamp(1.05rem,3.6vw,1.4rem); line-height:1.5;
+  letter-spacing:.02em;
 }
 .subtitle{
   margin:.4rem auto .4rem; max-width:620px;

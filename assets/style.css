@@ -277,3 +277,9 @@ footer .btn-bot{
 footer .btn-join:hover{background:#8fd65f;border-color:#8fd65f;transform:none;box-shadow:none}
 footer .btn-bot:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6);transform:none;box-shadow:none}
 footer .btn-join:active, footer .btn-bot:active{transform:none}
+
+/* book titles + more button: modern & minimalist, simple font */
+.book-title{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;font-weight:600;line-height:1.7;letter-spacing:0}
+#more{font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;font-weight:600;font-size:1.05rem;line-height:1.6;letter-spacing:0;padding:.72rem 2rem;border-radius:999px;box-shadow:none;transition:background .15s ease,color .15s ease,border-color .15s ease}
+#more:hover{transform:none;box-shadow:none;background:rgba(122,199,79,.14)}
+#more:active{transform:none}

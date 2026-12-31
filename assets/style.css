@@ -290,14 +290,29 @@ footer .btn-join:active, footer .btn-bot:active{transform:none}
 .card .cover{filter:brightness(.96) saturate(.96)}
 .notfound{background:#f2ead8}
 
-/* ---------- loading: open book, pages flipping over (SVG, low angle) ---------- */
+/* ---------- loading: minimalist line book, page flips over centre ---------- */
 .status:has(.book-loader){
-  min-height:126px;margin-top:.1rem;
-  display:flex;align-items:flex-end;justify-content:center;
-  background:radial-gradient(ellipse 200px 44px at 50% 88%,rgba(165,221,133,.15),transparent 70%);
+  min-height:104px;margin-top:.1rem;
+  display:flex;align-items:center;justify-content:center;
 }
 .book-loader{display:block;line-height:0}
-.book-loader svg{display:block;max-width:78vw;height:auto}
+.book-loader svg{display:block;max-width:70vw;height:auto}
+.book-loader .flip-page{
+  transform-box:view-box;
+  transform-origin:120px 76px;
+  opacity:0;
+  animation:line-page-flip 2.4s cubic-bezier(.45,.05,.35,1) infinite;
+}
+.book-loader .p2{animation-delay:.8s}
+.book-loader .p3{animation-delay:1.6s}
+@keyframes line-page-flip{
+  0%{transform:rotate(0deg);opacity:0}
+  10%{opacity:1}
+  45%{transform:rotate(-84deg);opacity:1}
+  58%{transform:rotate(-99deg);opacity:1}
+  92%{transform:rotate(-180deg);opacity:1}
+  100%{transform:rotate(-180deg);opacity:0}
+}
 @media (prefers-reduced-motion:reduce){
   .book-loader .flip-page{display:none}
 }

@@ -356,3 +356,23 @@ footer .btn-join:active, footer .btn-bot:active{transform:none}
 @keyframes loader-glow{0%,100%{opacity:.62;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
 @keyframes loader-shadow{0%,100%{opacity:.78;transform:translateX(-50%) scaleX(1)}50%{opacity:.52;transform:translateX(-50%) scaleX(.88)}}
 @media (prefers-reduced-motion:reduce){.book-loader *{animation:none!important}.flip-sheet{display:none}}
+
+/* ---------- total books count above the logo ---------- */
+.books-count{margin:.55rem auto 0;display:inline-flex;align-items:baseline;gap:.45rem;
+  padding:.18rem 1.1rem;border-radius:999px;
+  background:rgba(122,199,79,.13);border:1px solid rgba(122,199,79,.45);
+  color:#dff3d2;font-weight:700;font-size:1.02rem;line-height:1.6}
+#books-count-num{color:#7ac74f;font-weight:800;font-size:1.28rem;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* ---------- same book loader everywhere loading happens ---------- */
+.global-loader{position:fixed;inset:0;z-index:60;display:flex;
+  align-items:center;justify-content:center;
+  background:rgba(7,11,9,.55);backdrop-filter:blur(2px)}
+.global-loader[hidden]{display:none}
+.global-loader .book-loader{transform:scale(.82)}
+/* covers shimmer until each cover image arrives */
+.cover-loading{background:linear-gradient(110deg,#14532d 30%,#2a7a45 50%,#14532d 70%);
+  background-size:220% 100%;animation:cover-shimmer 1.3s linear infinite}
+@keyframes cover-shimmer{from{background-position:180% 0}to{background-position:-40% 0}}
+@media (prefers-reduced-motion:reduce){.cover-loading{animation:none}}

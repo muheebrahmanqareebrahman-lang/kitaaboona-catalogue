@@ -11,6 +11,7 @@ const els = {
   q: $("q"), clear: $("clear"), status: $("status"),
   heading: $("heading"), results: $("results"),
   notfound: $("notfound"), more: $("more"), updated: $("updated"),
+  countNum: $("books-count-num"), globalLoader: $("global-loader"),
 };
 
 let meta = null;
@@ -29,6 +30,55 @@ function showBookLoader() {
 function clearStatus() {
   els.status.removeAttribute("aria-label");
   els.status.textContent = "";
+}
+
+/* Same book loader everywhere anything loads: first load, search
+   shards, searching, "more books". Cover images shimmer (CSS)
+   until each cover arrives. Counter so overlapping loads nest. */
+let loaderDepth = 0;
+function showLoader() {
+  loaderDepth++;
+  if (els.globalLoader) els.globalLoader.hidden = false;
+}
+function hideLoader() {
+  loaderDepth = Math.max(0, loaderDepth - 1);
+  if (!loaderDepth && els.globalLoader) els.globalLoader.hidden = true;
+}
+const nextFrame = () => new Promise((r) =>
+  requestAnimationFrame(() => requestAnimationFrame(r)));
+
+/* Total books above the logo, from meta.count (the exact number of
+   rows in the published shards). Counts up to it, and re-checks
+   meta.json every 5 minutes so an open page updates itself when
+   the daemon publishes new books. */
+let shownCount = 0;
+function setBooksCount(target) {
+  if (!els.countNum || !Number.isFinite(target)) return;
+  const from = shownCount;
+  shownCount = target;
+  if (from === target) {
+    els.countNum.textContent = target.toLocaleString("en");
+    return;
+  }
+  const start = performance.now(), dur = 1200;
+  const step = (t) => {
+    const k = Math.min(1, (t - start) / dur);
+    const eased = 1 - Math.pow(1 - k, 3);
+    els.countNum.textContent =
+      Math.round(from + (target - from) * eased).toLocaleString("en");
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+async function refreshCount() {
+  try {
+    const m = await fetch("data/meta.json", { cache: "no-store" })
+      .then((r) => r.json());
+    if (m && Number.isFinite(m.count)) {
+      setBooksCount(m.count);
+      if (m.updated) els.updated.textContent = "وروستی تازه کول: " + m.updated;
+    }
+  } catch (e) { /* keep the last shown count */ }
 }
 
 /* Spacing-insensitive normalisation, shared rules with the bot:
@@ -57,7 +107,7 @@ function esc(s) {
 function card(b) {
   const [n, t, a, l, m, cover] = b;
   const coverHtml = cover
-    ? `<img class="cover" loading="lazy" src="covers/${n}.jpg" alt="">`
+    ? `<img class="cover cover-loading" loading="lazy" src="covers/${n}.jpg" alt="" onload="this.classList.remove('cover-loading')" onerror="this.classList.remove('cover-loading')">`
     : `<div class="cover-fallback">${esc(t)}</div>`;
   return `<a class="card" href="${CHANNEL}${m}" target="_blank" rel="noopener">
     ${coverHtml}
@@ -92,6 +142,7 @@ function loadShards() {
   if (allBooks) return Promise.resolve(allBooks);
   if (loadingShards) return loadingShards;
   showBookLoader();
+  showLoader();
   loadingShards = Promise.all(meta.shards.map((name) =>
     fetch("data/" + name).then((r) => {
       if (!r.ok) throw new Error(name + " " + r.status);
@@ -107,7 +158,9 @@ function loadShards() {
       }
     }
     return allBooks;
-  }).catch((err) => {
+  }).then((books) => { hideLoader(); return books; })
+  .catch((err) => {
+    hideLoader();
     loadingShards = null;
     els.status.removeAttribute("aria-label");
     els.status.textContent = "کتابونه بار نه شول، بیا هڅه وکړه.";
@@ -133,7 +186,10 @@ function score(b, q, tokens) {
 async function search(raw) {
   const q = norm(raw);
   if (!q) { showNewest(); return; }
+  showLoader();
+  try {
   const books = await loadShards();
+  await nextFrame(); // let the loader paint before the scan
   if (norm(els.q.value) !== q) return; // stale keystroke
   const tokens = raw.trim().split(/\s+/).map(norm).filter(Boolean);
   const hits = [];
@@ -149,6 +205,7 @@ async function search(raw) {
     ? view.length.toLocaleString("en") + " کتابونه وموندل شول"
     : "";
   render(true);
+  } finally { hideLoader(); }
 }
 
 let timer = null;
@@ -163,13 +220,20 @@ els.clear.addEventListener("click", () => {
   showNewest();
   els.q.focus();
 });
-els.more.addEventListener("click", () => render(false));
+els.more.addEventListener("click", async () => {
+  showLoader();
+  await nextFrame();
+  render(false);
+  hideLoader();
+});
 
 fetch("data/meta.json")
   .then((r) => r.json())
   .then((m) => {
     meta = m;
     els.updated.textContent = "وروستی تازه کول: " + m.updated;
+    setBooksCount(m.count);
+    setInterval(refreshCount, 5 * 60 * 1000);
     showNewest();
   })
   .catch(() => {

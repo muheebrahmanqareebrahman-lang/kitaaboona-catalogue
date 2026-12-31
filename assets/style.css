@@ -54,6 +54,11 @@ a{text-decoration:none}
 }
 .status{min-height:1.6em;margin:.7rem 0 0;color:var(--gold-light);
   font-size:.95rem}
+.lang-filter{
+  margin-top:.8rem; font:inherit; font-size:1rem; color:var(--ink);
+  background:#fff; border:2px solid var(--gold); border-radius:999px;
+  padding:.3rem 1.2rem; cursor:pointer;
+}
 
 /* ---------- results ---------- */
 main{max-width:1180px;margin:0 auto;padding:1.4rem 1rem 2rem}

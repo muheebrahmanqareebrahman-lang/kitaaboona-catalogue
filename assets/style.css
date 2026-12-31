@@ -244,3 +244,36 @@ main::before{content:"";position:absolute;z-index:-1;top:0;bottom:-1rem;
 .notfound{background:#fffdf7;color:#123528;border-color:#7ac74f}
 .btn-outline{color:#0b3d2e;border-color:#2e8b3a;background:rgba(255,253,247,.7)}
 footer{border-top:3px solid #7ac74f;margin-top:0}
+
+/* ---------- below «نوي کتابونه» trial 2: deep indigo + amber, Nastaliq ---------- */
+main::before{
+  background:
+    radial-gradient(circle at 15% 0%,rgba(245,197,66,.18),transparent 36%),
+    radial-gradient(circle at 85% 4%,rgba(96,165,250,.20),transparent 34%),
+    linear-gradient(180deg,#131c3a 0,#101730 55%,#0c1226 100%);
+  border-top:3px solid #f5c542}
+main, footer{
+  font-family:"Noto Nastaliq Urdu","Amiri","Noto Naskh Arabic",Tahoma,serif}
+.heading{color:#f5c542;font-weight:700;letter-spacing:.01em;
+  text-shadow:0 2px 16px rgba(245,197,66,.30)}
+.heading::after{content:"✦ ✦ ✦";color:#f5c542;font-size:.85rem;letter-spacing:.5em}
+.card{background:linear-gradient(165deg,#1d2952,#162040);
+  border:1px solid rgba(245,197,66,.45);border-radius:20px;
+  box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.card:hover{box-shadow:0 16px 34px rgba(0,0,0,.55);
+  border-color:rgba(245,197,66,.85)}
+.book-num{color:#f5c542}
+.book-title{color:#ffffff;font-weight:600;line-height:2}
+.book-author,.book-language{color:#c3cdea;line-height:2}
+.cover-fallback{background:
+    radial-gradient(circle at 50% 30%,rgba(245,197,66,.30),transparent 55%),
+    linear-gradient(150deg,#24356e,#101730);
+  color:#ffe9a8;border-bottom:3px solid #f5c542}
+.notfound{background:#162040;color:#fff;border-color:#f5c542}
+.btn-outline{color:#ffe9a8;border-color:#f5c542;background:rgba(22,32,64,.7)}
+footer{border-top:3px solid #f5c542}
+footer .ornament{color:#f5c542}
+footer .btn-join{background:#f5c542;color:#131c3a;
+  box-shadow:0 6px 20px rgba(245,197,66,.40)}
+footer .btn-bot{border-color:#f5c542;color:#ffe9a8}
+footer .updated{color:#c3cdea}

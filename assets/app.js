@@ -175,44 +175,16 @@ fetch("data/meta.json")
   };
   const persian = (date) => parts(date, "fa-AF-u-ca-persian-nu-latn",
     { day: "numeric", month: "numeric", year: "numeric" });
-  let renderedDay = "";
-
-  function renderCalendar(kabulDate, p) {
-    const key = p.year + "-" + p.month + "-" + p.day;
-    if (key === renderedDay) return;
-    renderedDay = key;
-    const day = +p.day, month = +p.month;
-    const first = new Date(kabulDate.getTime() - (day - 1) * 86400000);
-    let days = 0;
-    while (days < 31) {
-      const q = persian(new Date(first.getTime() + days * 86400000));
-      if (+q.month !== month) break;
-      days++;
-    }
-    $("cal-title").textContent = new Intl.DateTimeFormat(
-      "ps-AF-u-ca-persian", { timeZone: TZ, month: "long", year: "numeric" })
-      .format(kabulDate).replace(/^AP\s*/, "");
-    const dows = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
-    let html = dows.map((d) => `<span class="cal-dow">${d}</span>`).join("");
-    const offset = (first.getUTCDay() + 1) % 7; // week starts Saturday
-    for (let i = 0; i < offset; i++) html += '<span class="cal-empty"></span>';
-    for (let d = 1; d <= days; d++) {
-      const wd = new Date(first.getTime() + (d - 1) * 86400000).getUTCDay();
-      html += `<span class="cal-day${d === day ? " today" : ""}` +
-        `${wd === 5 ? " friday" : ""}">${faDigits(d)}</span>`;
-    }
-    $("cal-grid").innerHTML = html;
-  }
-
   function tick() {
     const now = new Date();
     const g = parts(now, "en-GB-u-nu-latn", { year: "numeric", month: "numeric",
       day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
       hourCycle: "h23" });
-    const kabulDate = new Date(Date.UTC(+g.year, +g.month - 1, +g.day));
     const h = +g.hour % 24, m = +g.minute, s = +g.second;
     const pad = (n) => String(n).padStart(2, "0");
-    timeEl.textContent = faDigits(pad(h) + ":" + pad(m) + ":" + pad(s));
+    const h12 = h % 12 || 12;
+    const period = h < 12 ? "سهار" : "ماښام";
+    timeEl.textContent = faDigits(h12 + ":" + pad(m) + ":" + pad(s)) + " " + period;
     $("hand-h").style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
     $("hand-m").style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
     $("hand-s").style.transform = `rotate(${s * 6}deg)`;
@@ -229,7 +201,6 @@ fetch("data/meta.json")
       monthName("islamic") + " " + faDigits(hijri.year) + " قمري";
     $("clock-greg").textContent = faDigits(g.day) + " / " +
       faDigits(g.month) + " / " + faDigits(g.year) + " میلادي";
-    renderCalendar(kabulDate, p);
   }
   tick();
   setInterval(tick, 1000);

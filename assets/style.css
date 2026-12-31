@@ -21,16 +21,12 @@ a{text-decoration:none}
     radial-gradient(circle at 85% 10%, rgba(201,162,39,.14), transparent 40%),
     linear-gradient(160deg, var(--green-700), var(--green-800) 55%, var(--green-900));
   color:#fff; text-align:center;
-  padding:2.6rem 1rem 2.2rem;
+  padding:1.1rem 1rem 2.2rem;
   border-bottom:4px solid var(--gold);
 }
-.hero-inner{max-width:1120px;margin:0 auto;display:grid;
-  grid-template-columns:minmax(0,1fr) 348px;gap:2rem;align-items:center}
+.hero-inner{max-width:760px;margin:0 auto}
 .hero-main{min-width:0}
-@media (max-width:860px){
-  .hero-inner{grid-template-columns:minmax(0,1fr);gap:1.4rem}
-  .clockcal{margin:0 auto;width:min(100%,360px)}
-}
+
 .ornament{color:var(--gold);font-size:1.6rem;line-height:1}
 .hero h1{
   margin:.4rem 0 .2rem; font-size:clamp(2rem,7vw,3.2rem);
@@ -149,52 +145,42 @@ footer::after{
 .footer-text{font-size:1.05rem;margin:1rem 0 1.6rem}
 .updated{color:#9db8ab;font-size:.85rem;margin-top:1.6rem}
 
-/* ---------- clock + calendar ---------- */
+/* ---------- clock + date (small, top) ---------- */
 .clockcal{
   position:relative;overflow:hidden;text-align:center;
-  background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
-  border:1px solid rgba(232,207,122,.65);border-radius:22px;
-  padding:1rem 1rem .9rem;backdrop-filter:blur(8px);
-  box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);
+  width:min(100%,680px);margin:0 auto 1.5rem;
+  background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  border:1px solid rgba(232,207,122,.7);border-radius:999px;
+  padding:.45rem 1.1rem;backdrop-filter:blur(8px);
+  box-shadow:0 10px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.25);
 }
-.clockcal::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,39,.35);
-  border-radius:17px;pointer-events:none}
-.clockcal-top{display:flex;align-items:center;gap:1rem;justify-content:center;
-  position:relative;padding:.15rem .2rem .7rem}
-.analog{position:relative;width:104px;height:104px;flex:none;border-radius:50%;
+.clockcal::before{content:"";position:absolute;inset:4px;border:1px solid rgba(201,162,39,.35);
+  border-radius:999px;pointer-events:none}
+.clockcal-top{display:flex;align-items:center;gap:.9rem;justify-content:center;position:relative}
+.analog{position:relative;width:44px;height:44px;flex:none;border-radius:50%;
   background:radial-gradient(circle at 50% 42%,#fffdf4,#f3e8c8 72%,#e5d29a);
-  border:3px solid var(--gold);
-  box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 0 0 5px rgba(11,61,46,.08)}
+  border:2px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .tick{position:absolute;background:var(--green-800);border-radius:3px}
-.t12{top:6px;left:50%;width:3px;height:10px;transform:translateX(-50%)}
-.t6{bottom:6px;left:50%;width:3px;height:10px;transform:translateX(-50%)}
-.t3{right:6px;top:50%;width:10px;height:3px;transform:translateY(-50%)}
-.t9{left:6px;top:50%;width:10px;height:3px;transform:translateY(-50%)}
-.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;
-  border-radius:99px;background:var(--green-900)}
-.hand-h{width:5px;height:27px;margin-left:-2.5px}
-.hand-m{width:3.5px;height:39px;margin-left:-1.75px;background:var(--green-700)}
-.hand-s{width:1.6px;height:44px;margin-left:-.8px;background:var(--gold)}
-.analog-dot{position:absolute;left:50%;top:50%;width:11px;height:11px;
-  transform:translate(-50%,-50%);border-radius:50%;background:var(--gold);
-  border:2px solid var(--green-900)}
-.clockcal-now{min-width:0;line-height:1.55}
-.clock-time{font-size:1.85rem;font-weight:800;color:#fff;letter-spacing:.04em;
-  text-shadow:0 2px 12px rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
-.clock-weekday{color:var(--gold-light);font-weight:700;font-size:1.05rem}
-.clock-shamsi{color:#fff;font-weight:700}
+.t12{top:3px;left:50%;width:2px;height:5px;transform:translateX(-50%)}
+.t6{bottom:3px;left:50%;width:2px;height:5px;transform:translateX(-50%)}
+.t3{right:3px;top:50%;width:5px;height:2px;transform:translateY(-50%)}
+.t9{left:3px;top:50%;width:5px;height:2px;transform:translateY(-50%)}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px;background:var(--green-900)}
+.hand-h{width:3px;height:12px;margin-left:-1.5px}
+.hand-m{width:2px;height:17px;margin-left:-1px;background:var(--green-700)}
+.hand-s{width:1px;height:19px;margin-left:-.5px;background:var(--gold)}
+.analog-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);
+  border-radius:50%;background:var(--gold);border:1px solid var(--green-900)}
+.clockcal-now{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:center;line-height:1.6}
+.clock-time{font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:.03em;
+  text-shadow:0 2px 10px rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
+.clock-weekday{color:var(--gold-light);font-weight:800;font-size:1rem}
+.clock-shamsi{color:#fff;font-weight:700;font-size:.98rem}
 .clock-sub{color:#cfe2d7;font-size:.88rem}
-.clock-place{color:var(--gold-light);font-size:.82rem}
-.cal-head{display:flex;justify-content:center;gap:.7rem;align-items:center;
-  color:var(--gold-light);font-weight:800;border-top:1px solid rgba(232,207,122,.4);
-  padding-top:.55rem;position:relative}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;
-  position:relative;padding:.35rem .15rem .1rem}
-.cal-dow{color:var(--gold-light);font-size:.78rem;font-weight:700;padding:.1rem 0}
-.cal-day{color:#eef6f1;font-size:.92rem;line-height:2;border-radius:50%;
-  aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-.cal-day.friday{color:var(--gold-light)}
-.cal-day.today{background:linear-gradient(150deg,var(--gold-light),var(--gold));
-  color:var(--green-900);font-weight:900;
-  box-shadow:0 4px 14px rgba(201,162,39,.55)}
-.cal-empty{visibility:hidden}
+.clock-place{color:var(--gold-light);font-size:.85rem;font-weight:700}
+@media (max-width:560px){
+  .clockcal{border-radius:24px;padding:.5rem .7rem}
+  .clockcal-now{gap:.45rem}
+  .clock-time{font-size:1.2rem}
+  .clock-sub{display:none}
+}

@@ -292,17 +292,29 @@ footer .btn-join:active, footer .btn-bot:active{transform:none}
 
 /* ---------- loading: open book, pages flipping ---------- */
 .status:has(.book-loader){
-  min-height:66px;margin-top:.35rem;
+  min-height:78px;margin-top:.2rem;
   display:flex;align-items:center;justify-content:center;
+  /* distant view: soft horizon glow behind the far book */
+  background:radial-gradient(ellipse 150px 34px at 50% 72%,rgba(165,221,133,.20),transparent 70%);
 }
 .book-loader{
-  display:block;width:96px;height:62px;
-  perspective:520px;perspective-origin:50% 45%;
-  filter:drop-shadow(0 7px 10px rgba(0,0,0,.35));
+  position:relative;display:block;width:96px;height:62px;
+  perspective:1100px;perspective-origin:50% 18%;
+}
+/* ground shadow far below the small distant book */
+.book-loader::after{
+  content:"";position:absolute;left:50%;bottom:-14px;width:74px;height:11px;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.45),transparent 70%);
+  border-radius:50%;filter:blur(2px);
 }
 .book-loader .book{
   position:relative;display:block;width:96px;height:62px;
   transform-style:preserve-3d;
+  /* viewed from far away: small, tilted back, slight aerial haze */
+  transform:rotateX(42deg) rotateZ(-3deg) scale(.58);
+  transform-origin:50% 60%;
+  filter:brightness(.96) saturate(.92) drop-shadow(0 10px 8px rgba(0,0,0,.30));
 }
 .book-loader .book-cover{
   position:absolute;inset:5px 1px 2px;

@@ -19,16 +19,9 @@ let loadingShards = null; // in-flight promise
 let view = [];            // current result list
 let shown = 0;
 
-/* Loading: an open book whose pages keep flipping (no text). */
+/* Loading: an open book whose thick book, pages fanning and flipping up (no text). */
 const BOOK_LOADER =
-  '<span class="book-loader" aria-hidden="true"><span class="book">' +
-  '<span class="book-cover"></span>' +
-  '<span class="page page-static page-left"></span>' +
-  '<span class="page page-static page-right"></span>' +
-  '<span class="page flip flip-1"></span>' +
-  '<span class="page flip flip-2"></span>' +
-  '<span class="page flip flip-3"></span>' +
-  '<span class="book-spine"></span></span></span>';
+  '<span class="book-loader" aria-hidden="true"><span class="book"><span class="fan fan-left"></span><span class="fan fan-right"></span><span class="leaf leaf-1"></span><span class="leaf leaf-2"></span><span class="leaf leaf-3"></span><span class="cover-base"></span><span class="spine-dot"></span></span></span>';
 function showBookLoader() {
   els.status.setAttribute("aria-label", "کتابونه بارېږي");
   els.status.innerHTML = BOOK_LOADER;

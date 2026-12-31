@@ -4,7 +4,7 @@
    data/shard-XX.json load lazily on first search keystroke.
    Entry format: [number, title, author, language, message_id, cover] */
 
-const CHANNEL = "https://t.me/c/3775566289/";
+const CHANNEL = "https://t.me/kitaaboona_ka_daryaaboona/";
 const PAGE = 60;
 const $ = (id) => document.getElementById(id);
 const els = {

@@ -158,3 +158,79 @@ fetch("data/meta.json")
   .catch(() => {
     els.status.textContent = "کتابونه بار نه شول، بیا هڅه وکړه.";
   });
+
+/* ---------- live Kabul clock + Shamsi calendar ---------- */
+(function clockCalendar() {
+  const timeEl = $("clock-time");
+  if (!timeEl) return;
+  const TZ = "Asia/Kabul";
+  const faDigits = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const parts = (date, locale, opts) => {
+    const out = {};
+    for (const p of new Intl.DateTimeFormat(locale,
+      Object.assign({ timeZone: TZ }, opts)).formatToParts(date)) {
+      out[p.type] = p.value;
+    }
+    return out;
+  };
+  const persian = (date) => parts(date, "fa-AF-u-ca-persian-nu-latn",
+    { day: "numeric", month: "numeric", year: "numeric" });
+  let renderedDay = "";
+
+  function renderCalendar(kabulDate, p) {
+    const key = p.year + "-" + p.month + "-" + p.day;
+    if (key === renderedDay) return;
+    renderedDay = key;
+    const day = +p.day, month = +p.month;
+    const first = new Date(kabulDate.getTime() - (day - 1) * 86400000);
+    let days = 0;
+    while (days < 31) {
+      const q = persian(new Date(first.getTime() + days * 86400000));
+      if (+q.month !== month) break;
+      days++;
+    }
+    $("cal-title").textContent = new Intl.DateTimeFormat(
+      "ps-AF-u-ca-persian", { timeZone: TZ, month: "long", year: "numeric" })
+      .format(kabulDate).replace(/^AP\s*/, "");
+    const dows = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
+    let html = dows.map((d) => `<span class="cal-dow">${d}</span>`).join("");
+    const offset = (first.getUTCDay() + 1) % 7; // week starts Saturday
+    for (let i = 0; i < offset; i++) html += '<span class="cal-empty"></span>';
+    for (let d = 1; d <= days; d++) {
+      const wd = new Date(first.getTime() + (d - 1) * 86400000).getUTCDay();
+      html += `<span class="cal-day${d === day ? " today" : ""}` +
+        `${wd === 5 ? " friday" : ""}">${faDigits(d)}</span>`;
+    }
+    $("cal-grid").innerHTML = html;
+  }
+
+  function tick() {
+    const now = new Date();
+    const g = parts(now, "en-GB-u-nu-latn", { year: "numeric", month: "numeric",
+      day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
+      hourCycle: "h23" });
+    const kabulDate = new Date(Date.UTC(+g.year, +g.month - 1, +g.day));
+    const h = +g.hour % 24, m = +g.minute, s = +g.second;
+    const pad = (n) => String(n).padStart(2, "0");
+    timeEl.textContent = faDigits(pad(h) + ":" + pad(m) + ":" + pad(s));
+    $("hand-h").style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
+    $("hand-m").style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
+    $("hand-s").style.transform = `rotate(${s * 6}deg)`;
+    const p = persian(now);
+    $("clock-weekday").textContent = new Intl.DateTimeFormat("ps-AF",
+      { timeZone: TZ, weekday: "long" }).format(now);
+    const monthName = (cal) => new Intl.DateTimeFormat(
+      "ps-AF-u-ca-" + cal, { timeZone: TZ, month: "long" }).format(now);
+    const hijri = parts(now, "fa-AF-u-ca-islamic-nu-latn",
+      { day: "numeric", year: "numeric" });
+    $("clock-shamsi").textContent = faDigits(p.day) + " " +
+      monthName("persian") + " " + faDigits(p.year) + " لمریز";
+    $("clock-hijri").textContent = faDigits(hijri.day) + " " +
+      monthName("islamic") + " " + faDigits(hijri.year) + " قمري";
+    $("clock-greg").textContent = faDigits(g.day) + " / " +
+      faDigits(g.month) + " / " + faDigits(g.year) + " میلادي";
+    renderCalendar(kabulDate, p);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();

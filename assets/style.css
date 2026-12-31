@@ -28,6 +28,7 @@ a{text-decoration:none}
 .hero-main{min-width:0}
 
 .ornament{color:var(--gold);font-size:1.6rem;line-height:1}
+.site-logo{display:block;width:112px;height:112px;margin:0 auto;border-radius:50%;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .hero h1{
   margin:.4rem 0 .2rem; font-size:clamp(2rem,7vw,3.2rem);
   font-weight:700; color:#fff;

@@ -47,8 +47,8 @@ function card(b) {
   const coverHtml = cover
     ? `<img class="cover" loading="lazy" src="covers/${n}.jpg" alt="">`
     : `<div class="cover-fallback">${esc(t)}</div>`;
-  return `<article class="card">
-    <a href="${CHANNEL}${m}" target="_blank" rel="noopener">${coverHtml}</a>
+  return `<a class="card" href="${CHANNEL}${m}" target="_blank" rel="noopener">
+    ${coverHtml}
     <div class="card-body">
       <span class="book-num">کتاب نمبر ${n}</span>
       <h3 class="book-title">${esc(t)}</h3>
@@ -56,9 +56,8 @@ function card(b) {
         ${a ? `<p class="book-author">لیکوال: ${esc(a)}</p>` : ""}
         ${l ? `<p class="book-language">ژبه: ${esc(l)}</p>` : ""}
       </div>` : ""}
-      <a class="card-link" href="${CHANNEL}${m}" target="_blank" rel="noopener">په چینل کې یې وګوره ←</a>
     </div>
-  </article>`;
+  </a>`;
 }
 
 function render(reset) {

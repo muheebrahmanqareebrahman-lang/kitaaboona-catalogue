@@ -63,8 +63,10 @@ function card(b) {
     <div class="card-body">
       <span class="book-num">کتاب نمبر ${n}</span>
       <h3 class="book-title">${esc(t)}</h3>
-      ${a ? `<p class="book-author">لیکوال: ${esc(a)}</p>` : ""}
-      ${l ? `<div class="chips"><span class="chip">ژبه: ${esc(l)}</span></div>` : ""}
+      ${(a || l) ? `<div class="book-meta">
+        ${a ? `<p class="book-author">لیکوال: ${esc(a)}</p>` : ""}
+        ${l ? `<p class="book-language">ژبه: ${esc(l)}</p>` : ""}
+      </div>` : ""}
       <a class="card-link" href="${CHANNEL}${m}" target="_blank" rel="noopener">په چینل کې یې وګوره ←</a>
     </div>
   </article>`;

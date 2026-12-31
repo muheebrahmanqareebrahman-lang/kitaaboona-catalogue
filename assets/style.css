@@ -290,67 +290,14 @@ footer .btn-join:active, footer .btn-bot:active{transform:none}
 .card .cover{filter:brightness(.96) saturate(.96)}
 .notfound{background:#f2ead8}
 
-/* ---------- loading: thick open book from the side, pages fanning up ---------- */
+/* ---------- loading: open book, pages flipping over (SVG, low angle) ---------- */
 .status:has(.book-loader){
-  min-height:118px;margin-top:.1rem;
+  min-height:126px;margin-top:.1rem;
   display:flex;align-items:flex-end;justify-content:center;
-  background:radial-gradient(ellipse 190px 40px at 50% 86%,rgba(165,221,133,.16),transparent 70%);
+  background:radial-gradient(ellipse 200px 44px at 50% 88%,rgba(165,221,133,.15),transparent 70%);
 }
-.book-loader{position:relative;display:block;width:210px;height:112px}
-.book-loader::after{
-  content:"";position:absolute;left:50%;bottom:2px;width:190px;height:14px;
-  transform:translateX(-50%);border-radius:50%;filter:blur(3px);
-  background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 70%);
-}
-.book-loader .book{position:absolute;inset:0;display:block}
-/* thick page blocks fanning left and right from the spine */
-.book-loader .fan{
-  position:absolute;bottom:14px;width:102px;height:62px;
-  background:
-    repeating-linear-gradient(178deg,#fffdf2 0 2px,#e7dcc0 2px 3px,#cbbd97 3px 4px);
-}
-.book-loader .fan-left{
-  left:2px;transform-origin:100% 100%;
-  clip-path:polygon(0 62%,14% 52%,38% 44%,72% 40%,100% 78%,100% 100%,4% 100%);
-  filter:brightness(.97);
-}
-.book-loader .fan-right{
-  right:2px;transform-origin:0 100%;
-  clip-path:polygon(0 78%,28% 40%,62% 44%,86% 52%,100% 62%,96% 100%,0 100%);
-}
-/* tall thin pages flipping up and over, like the reference image */
-.book-loader .leaf{
-  position:absolute;left:50%;bottom:16px;width:34px;height:96px;z-index:3;
-  margin-left:-17px;transform-origin:50% 100%;
-  background:linear-gradient(90deg,#e9dfc6,#fffef7 45%,#f4ecd6);
-  clip-path:polygon(50% 0,88% 100%,12% 100%);
-  opacity:0;will-change:transform,opacity;
-  animation:book-leaf-flip 2.1s ease-in-out infinite;
-}
-.book-loader .leaf-1{animation-delay:0s}
-.book-loader .leaf-2{animation-delay:.7s}
-.book-loader .leaf-3{animation-delay:1.4s}
-.book-loader .cover-base{
-  position:absolute;left:0;right:0;bottom:8px;height:7px;z-index:4;
-  background:linear-gradient(180deg,#1a7a57,#0b3d2e);
-  border-radius:3px 3px 6px 6px;
-  box-shadow:0 3px 6px rgba(0,0,0,.4);
-}
-.book-loader .spine-dot{
-  position:absolute;left:50%;bottom:9px;width:12px;height:10px;z-index:5;
-  transform:translateX(-50%);border-radius:50% 50% 4px 4px;
-  background:radial-gradient(circle at 50% 30%,#2e8b3a,#06231a);
-}
-@keyframes book-leaf-flip{
-  0%{transform:rotate(64deg) scaleY(.55);opacity:0}
-  12%{opacity:1}
-  45%{transform:rotate(6deg) scaleY(1);opacity:1}
-  58%{transform:rotate(-14deg) scaleY(1);opacity:1}
-  88%{opacity:1}
-  100%{transform:rotate(-68deg) scaleY(.55);opacity:0}
-}
+.book-loader{display:block;line-height:0}
+.book-loader svg{display:block;max-width:78vw;height:auto}
 @media (prefers-reduced-motion:reduce){
-  .book-loader .leaf{animation:none;opacity:0}
-  .book-loader .leaf-1{transform:rotate(-18deg);opacity:1}
-  .book-loader .leaf-2{transform:rotate(10deg) scaleY(.9);opacity:1}
+  .book-loader .flip-page{display:none}
 }

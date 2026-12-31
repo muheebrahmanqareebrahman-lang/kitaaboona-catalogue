@@ -264,3 +264,35 @@ footer .btn-join, footer .btn-bot{
   font-family:"Bahij Helvetica Neue 75 Bold","Baloo Bhaijaan 2",
     "Noto Naskh Arabic",Tahoma,Arial,sans-serif;
 }
+
+/* three footer buttons: another form — wide arch cards, Bahij kept */
+footer .btn-join, footer .btn-bot{
+  font-family:"Bahij Helvetica Neue 75 Bold","Baloo Bhaijaan 2",
+    "Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  display:block; width:min(430px,100%); margin:.65rem auto 0;
+  padding:.85rem 1.4rem .95rem; text-align:center;
+  font-size:1.22rem; line-height:1.7; letter-spacing:.01em;
+  border-radius:26px 26px 10px 10px;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+footer .btn-join{
+  margin-top:0; color:#07130c;
+  background:linear-gradient(180deg,#a5dd85,#7ac74f 58%,#5da83a);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 10px 26px rgba(122,199,79,.38),
+    inset 0 1px 0 rgba(255,255,255,.65), inset 0 -3px 0 rgba(6,35,26,.22);
+}
+footer .btn-bot{
+  color:#eaffdf;
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  border:1px solid rgba(165,221,133,.65);
+  box-shadow:0 8px 22px rgba(0,0,0,.32),
+    inset 0 1px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(122,199,79,.35);
+  backdrop-filter:blur(6px);
+}
+footer .btn-join:hover, footer .btn-bot:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(0,0,0,.38),
+    inset 0 1px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(122,199,79,.45);
+}
+footer .btn-join:active, footer .btn-bot:active{transform:translateY(0)}

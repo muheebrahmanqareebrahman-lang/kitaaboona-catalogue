@@ -19,6 +19,25 @@ let loadingShards = null; // in-flight promise
 let view = [];            // current result list
 let shown = 0;
 
+/* Loading: an open book whose pages keep flipping (no text). */
+const BOOK_LOADER =
+  '<span class="book-loader" aria-hidden="true"><span class="book">' +
+  '<span class="book-cover"></span>' +
+  '<span class="page page-static page-left"></span>' +
+  '<span class="page page-static page-right"></span>' +
+  '<span class="page flip flip-1"></span>' +
+  '<span class="page flip flip-2"></span>' +
+  '<span class="page flip flip-3"></span>' +
+  '<span class="book-spine"></span></span></span>';
+function showBookLoader() {
+  els.status.setAttribute("aria-label", "کتابونه بارېږي");
+  els.status.innerHTML = BOOK_LOADER;
+}
+function clearStatus() {
+  els.status.removeAttribute("aria-label");
+  els.status.textContent = "";
+}
+
 /* Spacing-insensitive normalisation, shared rules with the bot:
    strip spaces/ZWNJ/tatweel/diacritics, unify Arabic/Pashto letter
    variants, fold Arabic-Indic digits to Latin, lowercase. */
@@ -72,14 +91,14 @@ function render(reset) {
 function showNewest() {
   view = meta.newest;
   els.heading.textContent = "نوي کتابونه";
-  els.status.textContent = "";
+  clearStatus();
   render(true);
 }
 
 function loadShards() {
   if (allBooks) return Promise.resolve(allBooks);
   if (loadingShards) return loadingShards;
-  els.status.textContent = "کتابونه بارېږي…";
+  showBookLoader();
   loadingShards = Promise.all(meta.shards.map((name) =>
     fetch("data/" + name).then((r) => {
       if (!r.ok) throw new Error(name + " " + r.status);
@@ -95,6 +114,11 @@ function loadShards() {
       }
     }
     return allBooks;
+  }).catch((err) => {
+    loadingShards = null;
+    els.status.removeAttribute("aria-label");
+    els.status.textContent = "کتابونه بار نه شول، بیا هڅه وکړه.";
+    throw err;
   });
   return loadingShards;
 }
@@ -127,6 +151,7 @@ async function search(raw) {
   hits.sort((x, y) => y[0] - x[0] || y[1][0] - x[1][0]);
   view = hits.map((h) => h[1]);
   els.heading.textContent = "د پلټنې پایلې";
+  els.status.removeAttribute("aria-label");
   els.status.textContent = view.length
     ? view.length.toLocaleString("en") + " کتابونه وموندل شول"
     : "";
@@ -155,6 +180,7 @@ fetch("data/meta.json")
     showNewest();
   })
   .catch(() => {
+    els.status.removeAttribute("aria-label");
     els.status.textContent = "کتابونه بار نه شول، بیا هڅه وکړه.";
   });
 

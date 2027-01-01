@@ -483,11 +483,31 @@ html[data-theme="light"] .global-loader{background:rgba(247,243,232,.65)}
   color:#f4faf6;
 }
 .stage-title{
-  position:relative;z-index:2;text-align:center;margin:.1rem auto .6rem;
-  font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;
-  font-size:1.25rem;font-weight:800;line-height:1.7;color:#eaf7ec;
+  position:relative;z-index:2;text-align:center;
+  width:fit-content;max-width:calc(100% - 1rem);
+  margin:.15rem auto 1rem;padding:.28rem 1.9rem .42rem;
+  font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic","Noto Naskh Arabic",sans-serif;
+  font-size:clamp(1.65rem,6vw,2.15rem);font-weight:800;line-height:1.65;
+  color:#ffffff;letter-spacing:0;
+  background:linear-gradient(180deg,rgba(122,199,79,.34),rgba(23,97,74,.42));
+  border:1.5px solid rgba(165,221,133,.85);border-radius:999px;
+  box-shadow:0 0 0 4px rgba(122,199,79,.14),0 10px 28px rgba(0,0,0,.38),
+             inset 0 1px 0 rgba(255,255,255,.35);
+  text-shadow:0 2px 10px rgba(0,0,0,.55);
 }
-.stage-title-normal{color:#0b3d2e;margin:0 auto 1.1rem}
+.stage-title::before,.stage-title::after{
+  content:"✦";display:inline-block;vertical-align:middle;
+  font-size:.72em;color:#a5dd85;text-shadow:0 0 12px rgba(122,199,79,.9);
+}
+.stage-title::before{margin-inline-end:.55rem}
+.stage-title::after{margin-inline-start:.55rem}
+.stage-title-normal{
+  color:#0b3d2e;margin:0 auto 1.2rem;text-shadow:none;
+  background:linear-gradient(180deg,#ffffff,rgba(122,199,79,.20));
+  border-color:rgba(46,139,58,.65);
+  box-shadow:0 0 0 4px rgba(122,199,79,.12),0 10px 26px rgba(80,64,30,.18);
+}
+.stage-title-normal::before,.stage-title-normal::after{color:#2e8b3a}
 .stage-sky{position:absolute;inset:0;pointer-events:none;opacity:.8;
   background-image:
     radial-gradient(1.5px 1.5px at 8% 18%,rgba(255,255,255,.75),transparent 60%),
@@ -499,9 +519,16 @@ html[data-theme="light"] .global-loader{background:rgba(247,243,232,.65)}
     radial-gradient(1px 1px at 94% 14%,rgba(255,255,255,.55),transparent 60%),
     radial-gradient(1px 1px at 47% 38%,rgba(255,255,255,.4),transparent 60%);}
 .stage-hint{
-  position:relative;text-align:center;margin:.4rem auto 0;max-width:520px;
+  position:relative;z-index:2;text-align:center;
+  margin:.7rem auto 0;max-width:700px;
+  padding:.55rem 1.15rem .68rem;
   font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;
-  font-size:.92rem;line-height:1.9;color:#cfe6d4;
+  font-size:clamp(1.02rem,3.6vw,1.14rem);font-weight:700;line-height:2;
+  color:#ffffff;
+  background:rgba(3,20,13,.55);
+  border:1px solid rgba(165,221,133,.55);border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 22px rgba(0,0,0,.28);
+  text-shadow:0 1px 6px rgba(0,0,0,.65);
 }
 .stage-next{
   position:relative;display:block;margin:.8rem auto 0;cursor:pointer;
@@ -626,7 +653,8 @@ html[data-theme="light"] .global-loader{background:rgba(247,243,232,.65)}
   position:relative;display:flex;align-items:center;justify-content:center;
   gap:14px;max-width:640px;margin:0 auto;
 }
-.prism-controls .stage-hint{margin:0}
+.prism-controls{max-width:760px}
+.prism-controls .stage-hint{margin:0;flex:1 1 auto}
 .stage-nav{
   flex:none;width:46px;height:46px;border-radius:50%;cursor:pointer;
   font-size:1.5rem;line-height:1;color:#eaf7ec;

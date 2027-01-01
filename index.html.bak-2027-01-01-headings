@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کتابونه که دریابونه — کتابتون</title>
+<meta name="description" content="یوازینی لوی او پراخ ډیجیټلي کتابتون — د خپلې خوښې کتاب وپلټه او په چینل کې یې ترلاسه کړه.">
+<meta name="theme-color" content="#0a100d">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta property="og:image" content="https://kitabtoon.pages.dev/assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("kitabtoon-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css?v=20270101threestack">
+</head>
+<body>
+<header class="hero">
+  <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="د شپې/ورځې حالت" title="د شپې/ورځې حالت"
+          aria-pressed="false"><span id="theme-icon" aria-hidden="true">☀️</span></button>
+   <aside class="clockcal" dir="ltr" aria-label="Clock and calendar">
+     <div class="clockcal-top">
+       <div class="analog" aria-hidden="true">
+         <span class="tick t12"></span><span class="tick t3"></span>
+         <span class="tick t6"></span><span class="tick t9"></span>
+         <span id="hand-h" class="hand hand-h"></span>
+         <span id="hand-m" class="hand hand-m"></span>
+         <span id="hand-s" class="hand hand-s"></span>
+         <span class="analog-dot"></span>
+       </div>
+       <div id="clock-time" class="clock-time">--:--</div>
+     </div>
+     <div class="clockcal-dates" dir="ltr">
+       <span id="clock-shamsi"></span>
+       <span class="clock-sep" aria-hidden="true">•</span>
+       <span id="clock-hijri"></span>
+       <span class="clock-sep" aria-hidden="true">•</span>
+       <span id="clock-greg"></span>
+     </div>
+   </aside>
+  <div class="hero-inner">
+   <div class="hero-main">
+    <h1>کتابونه که دریابونه</h1>
+    <p class="site-name-sub">کتابتون</p>
+   </div>
+  </div>
+  <p id="books-count" class="books-count" role="status" aria-label="د کتابونو شمېر"><span id="books-count-num" dir="ltr">…</span> <span>کتابونه</span></p>
+  <div class="logo-boundary">
+    <img class="site-logo" src="assets/logo-emblem.webp" alt="کتابونه که دریابونه" width="124" height="124">
+  </div>
+</header>
+
+<section class="search-section">
+    <div class="searchbox">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.5l4.7 4.7 1.7-1.7-4.7-4.7A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off"
+             placeholder="د کتاب یا د لیکوال نوم..." aria-label="د کتاب یا لیکوال نوم ولیکه">
+      <button id="clear" type="button" hidden aria-label="پاک کړه">✕</button>
+    </div>
+    <p id="status" class="status" role="status" aria-label="کتابونه بارېږي"><span class="book-loader" aria-hidden="true"><span class="book-glow"></span><span class="book-scene"><span class="book-cover"></span><span class="book-block"><span class="static-page page-left"></span><span class="static-page page-right"></span><span class="flip-sheet sheet-1"><i></i></span><span class="flip-sheet sheet-2"><i></i></span><span class="flip-sheet sheet-3"><i></i></span><span class="book-spine"></span></span></span><span class="book-shadow"></span></span></p>
+</section>
+
+<main>
+  <h2 id="heading" class="heading">نوي کتابونه</h2>
+  <!-- Three views, always in this order, no mode buttons:
+       ۱ مدارونه  ۲ شیشه‌يي برج  ۳ عادي کتابونه -->
+  <section id="orbit" class="stage-view orbit-view" aria-live="polite">
+    <h3 class="stage-title">مدارونه</h3>
+    <div class="stage-sky" aria-hidden="true"></div>
+    <div id="orbit-space" class="orbit-space">
+      <div class="orbit-ring ring-inner" aria-hidden="true"></div>
+      <div class="orbit-ring ring-outer" aria-hidden="true"></div>
+      <div class="orbit-centre" aria-hidden="true">
+        <img src="assets/logo-emblem.webp" alt="" width="72" height="72">
+        <span>کتابتون</span>
+      </div>
+    </div>
+    <p class="stage-hint">کتابونه د کتابتون شاوخوا په مدارونو کې ګرځي — په هر کتاب ټینګ کړه، په چینل کې به پرانېستل شي</p>
+    <button id="orbit-next" class="stage-next" type="button">نور کتابونه وښیه ↻</button>
+  </section>
+  <section id="prism" class="stage-view prism-view" aria-live="polite">
+    <h3 class="stage-title">شیشه‌يي برج</h3>
+    <div class="stage-sky" aria-hidden="true"></div>
+    <div id="prism-stage" class="prism-stage">
+      <div id="prism-ring" class="prism-ring"></div>
+      <div class="prism-floor" aria-hidden="true"></div>
+    </div>
+    <div class="prism-controls">
+      <button id="prism-prev" class="stage-nav" type="button" aria-label="مخکېنی کتاب">›</button>
+      <p class="stage-hint">برج په ګوته را وکاږه — په کتاب ټینګ کړه، په چینل کې به پرانېستل شي</p>
+      <button id="prism-next" class="stage-nav" type="button" aria-label="بل کتاب">‹</button>
+    </div>
+    <button id="prism-more" class="stage-next" type="button">نور کتابونه وښیه ↻</button>
+  </section>
+  <h3 class="stage-title stage-title-normal">کتابونه</h3>
+  <section id="results" class="grid" aria-live="polite"></section>
+
+  <div id="notfound" class="notfound" hidden>
+    <p>دا کتاب لا په چینل کې نشته — دلته یې وغواړه</p>
+    <a class="btn btn-gold" href="https://t.me/KiitaabBot" target="_blank" rel="noopener">کتاب وغواړه</a>
+  </div>
+
+  <div class="more-wrap">
+    <button id="more" class="btn btn-outline" type="button" hidden>نور کتابونه ...</button>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="ornament" aria-hidden="true">❦</div>
+    <p class="footer-text">موږ په دې لویې زېرمې بډای کولو کې یوازې مه پرېږدئ. کتابونه ټول وړیا دي، هېڅ بیه نه لري. زموږ موخه دا ده چې په افغاني ټولنه کې د کتاب لوستل عادت شي. که له موږ سره مرسته کول غواړئ، یا کوم کتاب لرئ چې دلته نشته، له موږ سره اړیکه ونیسئ، تر څو په ګډه ټولنې ته خدمت وکړو.</p>
+    <a class="btn btn-join" href="https://t.me/+rt-QiVldSjA3YjU1" target="_blank" rel="noopener">چینل کې ګډون</a>
+    <a class="btn btn-bot" href="https://t.me/KiitaabBot" target="_blank" rel="noopener">کتاب ولټوه</a>
+    <a class="btn btn-bot" href="https://t.me/KitaabAddBot" target="_blank" rel="noopener">کتاب اضافه کړه</a>
+    <p id="updated" class="updated"></p>
+  </div>
+</footer>
+
+<div id="global-loader" class="global-loader" hidden role="status" aria-label="کتابونه بارېږي"><span class="book-loader" aria-hidden="true"><span class="book-glow"></span><span class="book-scene"><span class="book-cover"></span><span class="book-block"><span class="static-page page-left"></span><span class="static-page page-right"></span><span class="flip-sheet sheet-1"><i></i></span><span class="flip-sheet sheet-2"><i></i></span><span class="flip-sheet sheet-3"><i></i></span><span class="book-spine"></span></span></span><span class="book-shadow"></span></span></div>
+<script src="assets/app.js?v=20270101threestack"></script>
+</body>
+</html>

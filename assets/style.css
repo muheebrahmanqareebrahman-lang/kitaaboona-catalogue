@@ -593,3 +593,71 @@ footer .btn-join:active, footer .btn-bot:active{transform:none}
 @media (prefers-reduced-motion:reduce){
   .stage-next,.stage-nav{transition:none}
 }
+
+/* ---------- below-section colours (2027-01-01) ----------
+   Owner: the yellow/lime below colours were ugly. One natural
+   deep-forest palette from the search box to the footer,
+   matching the dark hero. No yellow paper, no bright lime. */
+body{background:linear-gradient(180deg,#0c2519 0,#081b12 480px,#06150e 100%)}
+.search-section{background:transparent}
+.searchbox{background:#0f2a1e;border:1.5px solid rgba(127,184,150,.45);
+  box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.search-icon{fill:#8fd0a8}
+.searchbox input{color:#f2f7f3}
+.searchbox input::placeholder{color:#93b3a0}
+#clear{background:#173a29;color:#b9d4c2}
+.status{color:#a9cbb6}
+main::before{
+  background:
+    radial-gradient(circle at 12% 0%,rgba(87,167,115,.10),transparent 36%),
+    radial-gradient(circle at 88% 4%,rgba(87,167,115,.06),transparent 32%),
+    linear-gradient(180deg,#0b2418 0,#081d13 55%,#06150e 100%);
+  border-top:1px solid rgba(127,184,150,.28)}
+.heading{color:#eef6f0}
+.heading::after{background:#57a773}
+.stage-view{
+  background:
+    radial-gradient(circle at 50% 40%,rgba(87,167,115,.14),transparent 58%),
+    linear-gradient(165deg,#102e20 0%,#0a2317 55%,#06180f 100%);
+  border:1px solid rgba(140,200,160,.18);
+  box-shadow:0 18px 42px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05)}
+.stage-next{background:#1d5c3d;color:#f2f7f3;
+  box-shadow:0 6px 18px rgba(0,0,0,.32)}
+.stage-next:hover{background:#256f49}
+.stage-nav{border-color:rgba(140,200,160,.35);color:#dcefe2}
+.stage-nav:hover{background:rgba(87,167,115,.22)}
+.orbit-ring{border-color:rgba(140,200,160,.28)}
+.orbit-ring.ring-outer{border-color:rgba(140,200,160,.18)}
+.orbit-centre{
+  background:radial-gradient(circle at 32% 28%,#1a4a33,#0e2f20 62%,#081f14);
+  border-color:rgba(140,200,160,.45);
+  box-shadow:0 0 38px rgba(87,167,115,.28),0 14px 30px rgba(0,0,0,.45)}
+.orbit-node .orbit-cover{background:#122c1f;border-color:rgba(255,255,255,.22)}
+.orbit-node .orbit-fallback{background:linear-gradient(155deg,#173d2a,#0a2116);color:#dcefe2}
+.orbit-node:hover .orbit-cover,.orbit-node:focus-visible .orbit-cover{
+  box-shadow:0 0 0 2px #57a773,0 18px 34px rgba(0,0,0,.55)}
+.prism-card{background:#122c1f;border-color:rgba(255,255,255,.20)}
+.prism-card .prism-fallback{background:linear-gradient(155deg,#173d2a,#0a2116);color:#dcefe2}
+.prism-card .prism-num{color:#8fd0a8}
+.prism-floor{background:radial-gradient(ellipse at center,rgba(87,167,115,.22),transparent 68%)}
+.card{background:#122c1f;border:1px solid rgba(160,210,180,.14);
+  box-shadow:0 8px 22px rgba(0,0,0,.32)}
+.card:hover{box-shadow:0 14px 30px rgba(0,0,0,.42)}
+.card .cover{filter:none}
+.cover{background:linear-gradient(150deg,#173d2a,#0a2116)}
+.cover-fallback{
+  background:radial-gradient(circle at 50% 28%,rgba(140,200,160,.16),transparent 58%),
+    linear-gradient(155deg,#173d2a,#0a2116);
+  color:#dcefe2;border-bottom:2px solid rgba(87,167,115,.55)}
+.cover-loading{background:linear-gradient(110deg,#122c1f 30%,#1c4630 50%,#122c1f 70%);
+  background-size:220% 100%}
+.book-num{color:#8fd0a8}
+.book-title{color:#f2f7f3}
+.book-author,.book-language{color:#a9c2b2}
+.notfound{background:#122c1f;color:#eef6f0;border-color:rgba(127,184,150,.45)}
+.btn-outline{color:#dcefe2;border-color:rgba(127,184,150,.55);background:transparent}
+#more:hover{background:rgba(87,167,115,.16)}
+.btn-gold{background:#1d5c3d;color:#f2f7f3;box-shadow:0 4px 16px rgba(0,0,0,.32)}
+footer{border-top:1px solid rgba(127,184,150,.28)}
+footer .btn-join{background:#1d5c3d;border-color:#1d5c3d;color:#f2f7f3}
+footer .btn-join:hover{background:#256f49;border-color:#256f49}

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("kitabtoon-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=20270101themeshelf">
+<link rel="stylesheet" href="assets/style.css?v=20270101orbitprism">
 </head>
 <body>
 <header class="hero">
@@ -66,9 +66,37 @@
   <h2 id="heading" class="heading">نوي کتابونه</h2>
   <div class="view-toggle" role="group" aria-label="د ښودلو بڼه">
     <button id="view-grid" class="view-btn active" type="button" aria-pressed="true">کتابونه</button>
+    <button id="view-orbit" class="view-btn" type="button" aria-pressed="false">مدارونه</button>
+    <button id="view-prism" class="view-btn" type="button" aria-pressed="false">شیشه‌يي برج</button>
     <button id="view-shelf" class="view-btn" type="button" aria-pressed="false">۳D المارۍ</button>
   </div>
   <section id="results" class="grid" aria-live="polite"></section>
+  <section id="orbit" class="stage-view orbit-view" aria-live="polite" hidden>
+    <div class="stage-sky" aria-hidden="true"></div>
+    <div id="orbit-space" class="orbit-space">
+      <div class="orbit-ring ring-inner" aria-hidden="true"></div>
+      <div class="orbit-ring ring-outer" aria-hidden="true"></div>
+      <div class="orbit-centre" aria-hidden="true">
+        <img src="assets/logo-emblem.webp" alt="" width="72" height="72">
+        <span>کتابتون</span>
+      </div>
+    </div>
+    <p class="stage-hint">کتابونه د کتابتون شاوخوا په مدارونو کې ګرځي — په هر کتاب ټینګ کړه، په چینل کې به پرانېستل شي</p>
+    <button id="orbit-next" class="stage-next" type="button">نور کتابونه وښیه ↻</button>
+  </section>
+  <section id="prism" class="stage-view prism-view" aria-live="polite" hidden>
+    <div class="stage-sky" aria-hidden="true"></div>
+    <div id="prism-stage" class="prism-stage">
+      <div id="prism-ring" class="prism-ring"></div>
+      <div class="prism-floor" aria-hidden="true"></div>
+    </div>
+    <div class="prism-controls">
+      <button id="prism-prev" class="stage-nav" type="button" aria-label="مخکېنی کتاب">›</button>
+      <p class="stage-hint">برج په ګوته را وکاږه — په کتاب ټینګ کړه، په چینل کې به پرانېستل شي</p>
+      <button id="prism-next" class="stage-nav" type="button" aria-label="بل کتاب">‹</button>
+    </div>
+    <button id="prism-more" class="stage-next" type="button">نور کتابونه وښیه ↻</button>
+  </section>
   <section id="shelf" class="shelf-view" aria-live="polite" hidden></section>
 
   <div id="notfound" class="notfound" hidden>
@@ -93,6 +121,6 @@
 </footer>
 
 <div id="global-loader" class="global-loader" hidden role="status" aria-label="کتابونه بارېږي"><span class="book-loader" aria-hidden="true"><span class="book-glow"></span><span class="book-scene"><span class="book-cover"></span><span class="book-block"><span class="static-page page-left"></span><span class="static-page page-right"></span><span class="flip-sheet sheet-1"><i></i></span><span class="flip-sheet sheet-2"><i></i></span><span class="flip-sheet sheet-3"><i></i></span><span class="book-spine"></span></span></span><span class="book-shadow"></span></span></div>
-<script src="assets/app.js?v=20270101themeshelf"></script>
+<script src="assets/app.js?v=20270101orbitprism"></script>
 </body>
 </html>

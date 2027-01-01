@@ -520,3 +520,176 @@ html[data-theme="light"] footer .btn-bot:hover{
 }
 html[data-theme="light"] .updated{color:#5a6b5e}
 html[data-theme="light"] .global-loader{background:rgba(247,243,232,.65)}
+
+/* ---------- مدارونه + شیشه‌يي برج (2027-01-01) ----------
+   Owner's two models, rebuilt in the site's own deep-green/paper
+   colours with real covers. Stage is a deep-green night panel
+   inside the paper section, so it reads the same in both themes. */
+.view-toggle{flex-wrap:wrap;max-width:96vw}
+.view-btn{padding:.35rem 1.05rem}
+.grid[hidden],.shelf-view[hidden],.stage-view[hidden]{display:none}
+.stage-view{
+  position:relative;overflow:hidden;border-radius:22px;
+  padding:1.2rem .8rem 1.4rem;margin:0 auto;max-width:980px;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(122,199,79,.20),transparent 55%),
+    radial-gradient(circle at 12% 8%,rgba(165,221,133,.12),transparent 40%),
+    linear-gradient(165deg,#0b3d2e 0%,#06231a 55%,#04170f 100%);
+  border:1px solid rgba(122,199,79,.45);
+  box-shadow:0 18px 44px rgba(6,35,26,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  color:#f4faf6;
+}
+.stage-sky{position:absolute;inset:0;pointer-events:none;opacity:.8;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 18%,rgba(255,255,255,.75),transparent 60%),
+    radial-gradient(1px 1px at 22% 70%,rgba(255,255,255,.55),transparent 60%),
+    radial-gradient(1.5px 1.5px at 38% 12%,rgba(200,240,190,.7),transparent 60%),
+    radial-gradient(1px 1px at 57% 82%,rgba(255,255,255,.5),transparent 60%),
+    radial-gradient(1.5px 1.5px at 71% 22%,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(1px 1px at 86% 58%,rgba(200,240,190,.6),transparent 60%),
+    radial-gradient(1px 1px at 94% 14%,rgba(255,255,255,.55),transparent 60%),
+    radial-gradient(1px 1px at 47% 38%,rgba(255,255,255,.4),transparent 60%);}
+.stage-hint{
+  position:relative;text-align:center;margin:.4rem auto 0;max-width:520px;
+  font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;
+  font-size:.92rem;line-height:1.9;color:#cfe6d4;
+}
+.stage-next{
+  position:relative;display:block;margin:.8rem auto 0;cursor:pointer;
+  font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;
+  font-weight:700;font-size:.95rem;color:#0b3d2e;background:#7ac74f;
+  border:0;border-radius:999px;padding:.45rem 1.5rem;
+  box-shadow:0 6px 18px rgba(122,199,79,.35);
+  transition:transform .15s ease,background .15s ease;
+}
+.stage-next:hover{background:#a5dd85;transform:translateY(-1px)}
+.stage-empty{position:relative;text-align:center;padding:3rem 1rem;color:#cfe6d4;
+  font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif}
+
+/* ۱. مدارونه */
+.orbit-space{
+  position:relative;margin:0 auto;width:min(100%,640px);
+  aspect-ratio:1/1;max-height:640px;
+}
+.orbit-ring{
+  position:absolute;top:50%;left:50%;border-radius:50%;
+  transform:translate(-50%,-50%) scaleY(.62);
+  border:1.5px dashed rgba(165,221,133,.38);
+  box-shadow:inset 0 0 40px rgba(122,199,79,.06);
+}
+.orbit-ring.ring-inner{width:50%;height:50%}
+.orbit-ring.ring-outer{width:84%;height:84%;border-color:rgba(165,221,133,.26)}
+.orbit-centre{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:118px;height:118px;border-radius:50%;z-index:30;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  background:radial-gradient(circle at 32% 28%,#17614a,#0b3d2e 62%,#06231a);
+  border:2px solid rgba(165,221,133,.65);
+  box-shadow:0 0 46px rgba(122,199,79,.45),0 14px 30px rgba(0,0,0,.45);
+  font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;
+  font-weight:800;font-size:1.02rem;color:#eaf7ec;line-height:1.25;
+}
+.orbit-centre img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.orbit-node{
+  position:absolute;top:50%;left:50%;width:64px;text-align:center;
+  text-decoration:none;color:#fff;will-change:transform,opacity;
+  -webkit-tap-highlight-color:transparent;
+}
+.orbit-node .orbit-cover{
+  display:block;width:64px;height:92px;border-radius:7px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.4);background:#14532d;
+  box-shadow:0 14px 28px rgba(0,0,0,.55);
+  transition:box-shadow .2s ease;
+}
+.orbit-node img{width:100%;height:100%;object-fit:cover;display:block}
+.orbit-node .orbit-fallback{
+  height:100%;display:flex;align-items:center;justify-content:center;
+  padding:6px;font-size:.68rem;font-weight:700;line-height:1.7;color:#dff2e2;
+  background:linear-gradient(155deg,#17614a,#06231a);
+}
+.orbit-node .orbit-title{
+  display:block;margin-top:5px;font-size:.68rem;font-weight:700;line-height:1.55;
+  color:#eaf7ec;text-shadow:0 2px 8px rgba(0,0,0,.8);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.orbit-node:hover .orbit-cover,.orbit-node:focus-visible .orbit-cover{
+  box-shadow:0 0 0 2px #7ac74f,0 18px 34px rgba(0,0,0,.6);
+}
+.orbit-node:focus-visible{outline:none}
+@media (max-width:640px){
+  .orbit-centre{width:92px;height:92px;font-size:.88rem}
+  .orbit-centre img{width:44px;height:44px}
+  .orbit-node{width:50px}
+  .orbit-node .orbit-cover{width:50px;height:72px}
+  .orbit-node .orbit-title{font-size:.6rem}
+}
+
+/* ۲. شیشه‌يي برج */
+.prism-stage{
+  position:relative;height:430px;display:grid;place-items:center;
+  perspective:1350px;cursor:grab;user-select:none;-webkit-user-select:none;
+  touch-action:pan-y;overflow:hidden;
+}
+.prism-stage:active{cursor:grabbing}
+.prism-ring{
+  position:relative;width:196px;height:292px;
+  transform-style:preserve-3d;will-change:transform;
+}
+.prism-card{
+  position:absolute;inset:0;border-radius:16px;overflow:hidden;
+  text-decoration:none;color:#fff;background:#14532d;
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:0 24px 48px rgba(0,0,0,.55);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+.prism-card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+}
+.prism-card .prism-fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:18px;text-align:center;font-weight:800;font-size:1.05rem;line-height:1.9;
+  color:#dff2e2;background:linear-gradient(155deg,#17614a,#06231a);
+}
+.prism-card .prism-glass{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%),
+             linear-gradient(180deg,transparent 52%,rgba(4,23,15,.88) 100%);
+}
+.prism-card .prism-info{
+  position:absolute;inset-inline:0;bottom:0;padding:14px 14px 12px;
+  font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;
+}
+.prism-card .prism-num{font-size:.78rem;font-weight:800;color:#a5dd85}
+.prism-card .prism-title{
+  font-size:1rem;font-weight:800;line-height:1.7;margin:2px 0 0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.prism-card .prism-meta{font-size:.82rem;color:#d8ecdc;line-height:1.8;margin:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prism-floor{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  width:min(78%,520px);height:44px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(122,199,79,.34),transparent 68%);
+  filter:blur(4px);
+}
+.prism-controls{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  gap:14px;max-width:640px;margin:0 auto;
+}
+.prism-controls .stage-hint{margin:0}
+.stage-nav{
+  flex:none;width:46px;height:46px;border-radius:50%;cursor:pointer;
+  font-size:1.5rem;line-height:1;color:#eaf7ec;
+  background:rgba(255,255,255,.08);border:1px solid rgba(165,221,133,.55);
+  transition:background .15s ease,transform .15s ease;
+}
+.stage-nav:hover{background:rgba(122,199,79,.28);transform:scale(1.06)}
+@media (max-width:640px){
+  .prism-stage{height:380px}
+  .prism-ring{width:164px;height:248px}
+  .prism-card .prism-title{font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .stage-next,.stage-nav{transition:none}
+}

@@ -13,6 +13,11 @@ const els = {
   notfound: $("notfound"), more: $("more"), updated: $("updated"),
   countNum: $("books-count-num"), globalLoader: $("global-loader"),
   shelf: $("shelf"), viewGrid: $("view-grid"), viewShelf: $("view-shelf"),
+  orbit: $("orbit"), orbitSpace: $("orbit-space"), orbitNext: $("orbit-next"),
+  viewOrbit: $("view-orbit"),
+  prism: $("prism"), prismStage: $("prism-stage"), prismRing: $("prism-ring"),
+  prismPrev: $("prism-prev"), prismNext: $("prism-next"),
+  prismMore: $("prism-more"), viewPrism: $("view-prism"),
   themeToggle: $("theme-toggle"), themeIcon: $("theme-icon"),
 };
 
@@ -21,7 +26,7 @@ let allBooks = null;      // null until shards loaded
 let loadingShards = null; // in-flight promise
 let view = [];            // current result list
 let shown = 0;
-let viewMode = "grid";    // "grid" (default) or "shelf" (3D المارۍ)
+let viewMode = "grid";    // grid | orbit (مدارونه) | prism (شیشه‌يي برج) | shelf
 
 /* Loading: an open book, pages flipping over one by one (no text). */
 const BOOK_LOADER =
@@ -154,20 +159,226 @@ function renderShelf() {
   }
   els.shelf.innerHTML = html;
 }
+/* ---------- مدارونه + شیشه‌يي برج (owner's two models) ----------
+   Real books only: cover, number, title, author/language when
+   exact. Click opens the book in the channel, like every card.
+   No invented summary/category. Books with covers come first so
+   both stages look natural; «نور کتابونه وښیه» cycles the batch. */
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let stageBatch = 0;
+function stageBooks(count) {
+  const pool = view.slice(0, Math.max(shown, count));
+  if (!pool.length) return [];
+  const withCover = pool.filter((b) => b[5]);
+  const rest = pool.filter((b) => !b[5]);
+  const ordered = withCover.concat(rest);
+  const start = (stageBatch * count) % ordered.length;
+  const out = [];
+  for (let i = 0; i < Math.min(count, ordered.length); i++)
+    out.push(ordered[(start + i) % ordered.length]);
+  return out;
+}
+function coverImg(b, cls) {
+  const [n, t, , , , cover] = b;
+  return cover
+    ? `<img src="covers/${n}.jpg" alt="" loading="lazy" draggable="false"
+         onerror="this.outerHTML='<span class=\\'${cls}\\'>${esc(t).replace(/'/g, "")}</span>'">`
+    : `<span class="${cls}">${esc(t)}</span>`;
+}
+
+/* ۱. مدارونه — books circling the library on two tilted rings */
+let orbitNodes = [], orbitRAF = 0, orbitPaused = false, orbitVisible = true;
+function renderOrbit() {
+  if (!els.orbitSpace) return;
+  cancelAnimationFrame(orbitRAF); orbitRAF = 0;
+  els.orbitSpace.querySelectorAll(".orbit-node,.stage-empty")
+    .forEach((el) => el.remove());
+  const books = stageBooks(14);
+  if (!books.length) {
+    els.orbitSpace.insertAdjacentHTML("beforeend",
+      '<p class="stage-empty">کتاب ونه موندل شو</p>');
+    return;
+  }
+  orbitNodes = books.map((b, i) => {
+    const [n, t, a, , m] = b;
+    const inner = i % 2 === 0;
+    const el = document.createElement("a");
+    el.className = "orbit-node";
+    el.href = CHANNEL + m; el.target = "_blank"; el.rel = "noopener";
+    el.title = t + (a ? " — " + a : "");
+    el.setAttribute("aria-label", el.title);
+    el.innerHTML = `<span class="orbit-cover">${coverImg(b, "orbit-fallback")}</span>
+      <span class="orbit-title">${esc(t)}</span>`;
+    els.orbitSpace.appendChild(el);
+    const perRing = Math.ceil(books.length / 2);
+    return { el, inner,
+      offset: (Math.floor(i / 2) / perRing) * Math.PI * 2 + (inner ? 0 : 0.45),
+      speed: inner ? 0.00016 : -0.00011 };
+  });
+  const place = (t) => {
+    const W = els.orbitSpace.clientWidth || 320;
+    for (const nd of orbitNodes) {
+      const ang = nd.offset + (REDUCED ? 0 : t * nd.speed);
+      const r = W * (nd.inner ? 0.25 : 0.42);
+      const x = Math.cos(ang) * r;
+      const y = Math.sin(ang) * r * 0.62;
+      const depth = (Math.sin(ang) + 1) / 2;      // 0 far, 1 near
+      const scale = 0.72 + depth * 0.38;
+      nd.el.style.transform =
+        `translate(-50%,-50%) translate3d(${x}px,${y}px,0) scale(${scale})`;
+      nd.el.style.opacity = String(0.55 + depth * 0.45);
+      nd.el.style.zIndex = String(10 + Math.round(depth * 40));
+    }
+  };
+  if (REDUCED) { place(0); return; }
+  let last = 0, angle = 0;
+  const step = (t) => {
+    if (viewMode !== "orbit") { orbitRAF = 0; return; }
+    if (!last) last = t;
+    if (!orbitPaused && orbitVisible) angle += t - last;
+    last = t;
+    place(angle);
+    orbitRAF = requestAnimationFrame(step);
+  };
+  orbitRAF = requestAnimationFrame(step);
+}
+if (els.orbit) {
+  els.orbit.addEventListener("pointerenter", () => { orbitPaused = true; });
+  els.orbit.addEventListener("pointerleave", () => { orbitPaused = false; });
+  els.orbit.addEventListener("focusin", () => { orbitPaused = true; });
+  els.orbit.addEventListener("focusout", () => { orbitPaused = false; });
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver((e) => { orbitVisible = e[0].isIntersecting; })
+      .observe(els.orbit);
+}
+if (els.orbitNext) els.orbitNext.addEventListener("click", () => {
+  stageBatch++; renderOrbit();
+});
+
+/* ۲. شیشه‌يي برج — glass tower of covers, drag to turn */
+let prismAngle = 0, prismVel = 0, prismRAF = 0, prismCount = 0;
+let prismDrag = null, prismMoved = 0, prismVisible = true;
+function prismRadius() {
+  const w = els.prismRing ? els.prismRing.clientWidth : 196;
+  return prismCount > 2
+    ? Math.round((w / 2) / Math.tan(Math.PI / prismCount)) + 26 : 0;
+}
+function applyPrism() {
+  if (els.prismRing)
+    els.prismRing.style.transform = `rotateY(${prismAngle}deg)`;
+}
+function renderPrism() {
+  if (!els.prismRing) return;
+  const books = stageBooks(10);
+  prismCount = books.length;
+  if (!books.length) {
+    els.prismRing.innerHTML = "";
+    return;
+  }
+  const tz = prismRadius();
+  els.prismRing.innerHTML = books.map((b, i) => {
+    const [n, t, a, l, m] = b;
+    const meta = [a ? "لیکوال: " + a : "", l ? "ژبه: " + l : ""]
+      .filter(Boolean).join(" • ");
+    return `<a class="prism-card" href="${CHANNEL}${m}" target="_blank"
+      rel="noopener" title="${esc(t)}" aria-label="${esc(t)}"
+      style="transform:rotateY(${(360 / books.length) * i}deg) translateZ(${tz}px)">
+      ${coverImg(b, "prism-fallback")}
+      <span class="prism-glass" aria-hidden="true"></span>
+      <span class="prism-info">
+        <span class="prism-num">کتاب نمبر ${n}</span>
+        <h3 class="prism-title">${esc(t)}</h3>
+        ${meta ? `<p class="prism-meta">${esc(meta)}</p>` : ""}
+      </span></a>`;
+  }).join("");
+  applyPrism();
+  startPrismLoop();
+}
+function startPrismLoop() {
+  if (prismRAF || REDUCED) return;
+  const step = () => {
+    if (viewMode !== "prism") { prismRAF = 0; return; }
+    if (!prismDrag && prismVisible) {
+      prismAngle += prismVel;
+      prismVel *= 0.95;
+      if (Math.abs(prismVel) < 0.06) prismVel = prismVel < 0 ? -0.06 : 0.06;
+      applyPrism();
+    }
+    prismRAF = requestAnimationFrame(step);
+  };
+  prismRAF = requestAnimationFrame(step);
+}
+if (els.prismStage) {
+  els.prismStage.addEventListener("pointerdown", (e) => {
+    prismDrag = { x: e.clientX, angle: prismAngle, t: performance.now() };
+    prismMoved = 0; prismVel = 0;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!prismDrag) return;
+    const dx = e.clientX - prismDrag.x;
+    prismMoved = Math.max(prismMoved, Math.abs(dx));
+    prismAngle = prismDrag.angle + dx * 0.32;
+    applyPrism();
+  });
+  window.addEventListener("pointerup", (e) => {
+    if (!prismDrag) return;
+    const dt = Math.max(1, performance.now() - prismDrag.t);
+    prismVel = ((e.clientX - prismDrag.x) * 0.32 / dt) * 16;
+    prismVel = Math.max(-2.4, Math.min(2.4, prismVel));
+    prismDrag = null;
+  });
+  /* a drag must not open the book it ends on */
+  els.prismStage.addEventListener("click", (e) => {
+    if (prismMoved > 8) { e.preventDefault(); e.stopPropagation(); }
+    prismMoved = 0;
+  }, true);
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver((e) => { prismVisible = e[0].isIntersecting; })
+      .observe(els.prism);
+}
+function prismStep(dir) {
+  if (!prismCount) return;
+  prismVel = 0;
+  const stepDeg = 360 / prismCount;
+  const target = Math.round(prismAngle / stepDeg) * stepDeg + dir * stepDeg;
+  const from = prismAngle, t0 = performance.now();
+  const anim = (t) => {
+    const k = Math.min(1, (t - t0) / 450);
+    prismAngle = from + (target - from) * (1 - Math.pow(1 - k, 3));
+    applyPrism();
+    if (k < 1 && viewMode === "prism") requestAnimationFrame(anim);
+  };
+  requestAnimationFrame(anim);
+}
+if (els.prismPrev) els.prismPrev.addEventListener("click", () => prismStep(1));
+if (els.prismNext) els.prismNext.addEventListener("click", () => prismStep(-1));
+if (els.prismMore) els.prismMore.addEventListener("click", () => {
+  stageBatch++; renderPrism();
+});
+window.addEventListener("resize", () => {
+  if (viewMode === "prism") renderPrism();
+});
+
 function setViewMode(mode) {
   viewMode = mode;
-  const shelf = mode === "shelf";
-  els.results.hidden = shelf;
-  if (els.shelf) els.shelf.hidden = !shelf;
-  els.viewGrid.classList.toggle("active", !shelf);
-  els.viewShelf.classList.toggle("active", shelf);
-  els.viewGrid.setAttribute("aria-pressed", String(!shelf));
-  els.viewShelf.setAttribute("aria-pressed", String(shelf));
-  if (shelf) renderShelf();
+  els.results.hidden = mode !== "grid";
+  if (els.orbit) els.orbit.hidden = mode !== "orbit";
+  if (els.prism) els.prism.hidden = mode !== "prism";
+  if (els.shelf) els.shelf.hidden = mode !== "shelf";
+  const btns = [[els.viewGrid, "grid"], [els.viewOrbit, "orbit"],
+    [els.viewPrism, "prism"], [els.viewShelf, "shelf"]];
+  for (const [btn, name] of btns) {
+    if (!btn) continue;
+    btn.classList.toggle("active", mode === name);
+    btn.setAttribute("aria-pressed", String(mode === name));
+  }
+  if (mode === "shelf") renderShelf();
+  if (mode === "orbit") renderOrbit();
+  if (mode === "prism") renderPrism();
 }
-if (els.viewGrid && els.viewShelf) {
-  els.viewGrid.addEventListener("click", () => setViewMode("grid"));
-  els.viewShelf.addEventListener("click", () => setViewMode("shelf"));
+for (const [btn, name] of [[els.viewGrid, "grid"], [els.viewOrbit, "orbit"],
+    [els.viewPrism, "prism"], [els.viewShelf, "shelf"]]) {
+  if (btn) btn.addEventListener("click", () => setViewMode(name));
 }
 
 /* Dark/light: default is the approved dark design; light makes
@@ -201,9 +412,12 @@ function render(reset) {
   els.more.hidden = shown >= view.length;
   els.notfound.hidden = view.length > 0;
   if (viewMode === "shelf") renderShelf();
+  if (viewMode === "orbit") renderOrbit();
+  if (viewMode === "prism") renderPrism();
 }
 
 function showNewest() {
+  stageBatch = 0;
   view = meta.newest;
   els.heading.textContent = "نوي کتابونه";
   clearStatus();
@@ -270,6 +484,7 @@ async function search(raw) {
     if (s > 0) hits.push([s, b]);
   }
   hits.sort((x, y) => y[0] - x[0] || y[1][0] - x[1][0]);
+  stageBatch = 0;
   view = hits.map((h) => h[1]);
   els.heading.textContent = "د پلټنې پایلې";
   els.status.removeAttribute("aria-label");

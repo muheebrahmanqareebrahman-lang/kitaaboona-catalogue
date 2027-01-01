@@ -16,7 +16,6 @@ const els = {
   prism: $("prism"), prismStage: $("prism-stage"), prismRing: $("prism-ring"),
   prismPrev: $("prism-prev"), prismNext: $("prism-next"),
   prismMore: $("prism-more"),
-  themeToggle: $("theme-toggle"), themeIcon: $("theme-icon"),
 };
 
 let meta = null;
@@ -323,29 +322,6 @@ if (els.prismMore) els.prismMore.addEventListener("click", () => {
   prismBatch++; renderPrism();
 });
 window.addEventListener("resize", () => { renderPrism(); });
-
-/* Dark/light: default is the approved dark design; light makes
-   the whole page light. Choice is remembered on this device. */
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  if (els.themeIcon) els.themeIcon.textContent =
-    theme === "light" ? "🌙" : "☀️";
-  if (els.themeToggle) els.themeToggle.setAttribute(
-    "aria-pressed", String(theme === "light"));
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content",
-    theme === "light" ? "#f7f3e8" : "#0a100d");
-}
-applyTheme(document.documentElement.getAttribute("data-theme") === "light"
-  ? "light" : "dark");
-if (els.themeToggle) {
-  els.themeToggle.addEventListener("click", () => {
-    const next = document.documentElement
-      .getAttribute("data-theme") === "light" ? "dark" : "light";
-    applyTheme(next);
-    try { localStorage.setItem("kitabtoon-theme", next); } catch (e) {}
-  });
-}
 
 function render(reset) {
   if (reset) { shown = 0; els.results.innerHTML = ""; }

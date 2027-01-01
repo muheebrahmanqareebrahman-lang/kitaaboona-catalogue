@@ -389,87 +389,10 @@ footer .btn-join:active, footer .btn-bot:active{transform:none}
   background:#7ac74f; border-radius:999px; font-size:0; line-height:0;
 }
 
-/* ---------- dark/light toggle (2027-01-01) ---------- */
-.hero{position:relative}
-.theme-toggle{
-  position:absolute;top:.7rem;inset-inline-start:.7rem;z-index:5;
-  width:44px;height:44px;border-radius:50%;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.15rem;line-height:1;
-  background:rgba(255,255,255,.08);color:#fff;
-  border:1px solid rgba(255,255,255,.35);
-  transition:background .15s ease,border-color .15s ease;
-}
-.theme-toggle:hover{background:rgba(122,199,79,.22);border-color:#7ac74f}
-@media (max-width:640px){
-  .hero{padding-top:3.6rem}
-}
-/* light theme: the whole page light (default dark = approved design) */
-html[data-theme="light"] body{
-  background:linear-gradient(180deg,#f7f3e8 0,#f1ead9 420px,#e9dfc9 100%);
-  color:#123528;
-}
-html[data-theme="light"] .hero{
-  background:
-    radial-gradient(circle at 15% 20%,rgba(122,199,79,.22),transparent 42%),
-    radial-gradient(circle at 85% 10%,rgba(122,199,79,.16),transparent 40%),
-    linear-gradient(160deg,#fdfaf2,#f7f3e8 55%,#efe6d2);
-  color:#123528;
-}
-html[data-theme="light"] .hero h1{color:#1d7a3a;text-shadow:none}
-html[data-theme="light"] .site-name-sub{color:#123528}
-html[data-theme="light"] .theme-toggle{
-  background:rgba(255,255,255,.75);color:#0b3d2e;
-  border-color:rgba(11,61,46,.35);
-}
-html[data-theme="light"] .theme-toggle:hover{background:rgba(122,199,79,.25)}
-html[data-theme="light"] .clockcal{
-  background:linear-gradient(165deg,rgba(255,255,255,.85),rgba(247,243,232,.75));
-  border-color:rgba(11,61,46,.25);
-  box-shadow:0 6px 22px rgba(80,64,30,.16);
-}
-html[data-theme="light"] .clock-time,
-html[data-theme="light"] .clock-weekday,
-html[data-theme="light"] .clock-period{color:#0b3d2e;text-shadow:none}
-html[data-theme="light"] .clock-sec{color:#2e8b3a}
-html[data-theme="light"] .clockcal-dates{color:#33503f;text-shadow:none}
-html[data-theme="light"] .clock-sep{color:#7a9a86}
-html[data-theme="light"] .books-count{
-  background:rgba(255,255,255,.8);border-color:rgba(46,139,58,.5);
-  color:#33503f;
-}
-html[data-theme="light"] #books-count-num{color:#1d7a3a}
-html[data-theme="light"] .site-logo{border-color:#fff;box-shadow:0 6px 22px rgba(80,64,30,.25)}
-html[data-theme="light"] .searchbox{background:#fffdf7}
-html[data-theme="light"] .searchbox input{color:#123528}
-html[data-theme="light"] .searchbox input::placeholder{color:#7a8a7d}
-html[data-theme="light"] #clear{background:#efe6d2;color:#5a6b5e}
-html[data-theme="light"] .search-section .status{color:#1d7a3a}
-html[data-theme="light"] main::before{
-  background:
-    radial-gradient(circle at 12% 0%,rgba(122,199,79,.14),transparent 34%),
-    linear-gradient(180deg,#fdfaf2 0,#f7f3e8 55%,#efe6d2 100%);
-}
-html[data-theme="light"] footer{
-  background:linear-gradient(180deg,#f7f3e8,#efe6d2);color:#123528;
-}
-html[data-theme="light"] footer::before{opacity:.30;filter:blur(2px) brightness(1.12)}
-html[data-theme="light"] footer::after{
-  background:linear-gradient(180deg,rgba(247,243,232,.55),rgba(247,243,232,.82));
-}
-html[data-theme="light"] footer .btn-bot{
-  color:#0b3d2e;border-color:rgba(11,61,46,.4);
-}
-html[data-theme="light"] footer .btn-bot:hover{
-  background:rgba(122,199,79,.16);border-color:rgba(11,61,46,.65);
-}
-html[data-theme="light"] .updated{color:#5a6b5e}
-html[data-theme="light"] .global-loader{background:rgba(247,243,232,.65)}
-
 /* ---------- مدارونه + شیشه‌يي برج (2027-01-01) ----------
    Owner's two models, rebuilt in the site's own deep-green/paper
    colours with real covers. Stage is a deep-green night panel
-   inside the paper section, so it reads the same in both themes. */
+   inside the paper section. */
 .grid[hidden],.stage-view[hidden]{display:none}
 .stage-view{
   position:relative;overflow:hidden;border-radius:22px;

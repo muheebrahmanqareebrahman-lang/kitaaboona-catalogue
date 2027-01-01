@@ -661,3 +661,50 @@ main::before{
 footer{border-top:1px solid rgba(127,184,150,.28)}
 footer .btn-join{background:#1d5c3d;border-color:#1d5c3d;color:#f2f7f3}
 footer .btn-join:hover{background:#256f49;border-color:#256f49}
+
+/* ---------- organised search results (2027-01-01) ----------
+   Searching: the ordered result grid comes first (exact book,
+   then closest, volume sets in order), the two stages follow.
+   Browsing newest keeps مدارونه، شیشه‌يي برج، عادي order. */
+main{display:flex;flex-direction:column}
+main>*{width:100%}
+.stage-view{width:min(980px,100%)}
+body.searching .heading{order:1}
+body.searching #results{order:2}
+body.searching .more-wrap{order:3}
+body.searching #orbit{order:4;margin-top:2.2rem}
+body.searching #prism{order:5}
+body.searching #notfound{order:6}
+/* equal, tidy cards: same title space, meta pinned to the bottom */
+.card{position:relative;height:100%}
+.book-title{
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+  overflow:hidden;min-height:calc(1.7em * 3)}
+.book-meta{margin-top:auto;padding-top:.35rem}
+.book-author,.book-language{
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* visible order: rank number on every search card, کره on exact */
+.rank-badge{
+  position:absolute;z-index:2;top:.55rem;inset-inline-start:.55rem;
+  min-width:1.75rem;height:1.75rem;padding:0 .35rem;border-radius:999px;
+  display:grid;place-items:center;
+  background:rgba(6,35,26,.88);color:#eaf7ec;
+  border:1px solid rgba(165,221,133,.65);
+  font-size:.85rem;font-weight:800;line-height:1;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 4px 12px rgba(0,0,0,.40)}
+.exact-badge{
+  position:absolute;z-index:2;top:.55rem;inset-inline-end:.55rem;
+  padding:.18rem .7rem .3rem;border-radius:999px;
+  background:#57a773;color:#06150e;
+  font-size:.82rem;font-weight:800;line-height:1.5;
+  box-shadow:0 4px 12px rgba(0,0,0,.35)}
+body.searching .card.exact{
+  border-color:rgba(140,220,165,.85);
+  box-shadow:0 0 0 2px rgba(87,167,115,.55),0 12px 28px rgba(0,0,0,.42)}
+@keyframes card-in{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}}
+body.searching .card{animation:card-in .45s ease both;animation-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){
+  body.searching .card{animation:none}}

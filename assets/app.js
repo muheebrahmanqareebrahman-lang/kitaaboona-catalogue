@@ -23,6 +23,7 @@ let allBooks = null;      // null until shards loaded
 let loadingShards = null; // in-flight promise
 let view = [];            // current result list
 let shown = 0;
+let searching = false;    // search mode: organised order, grid first
 /* All three views always show, in order: مدارونه، شیشه‌يي برج، عادي کتابونه. No mode buttons. */
 
 /* Loading: an open book, pages flipping over one by one (no text). */
@@ -109,12 +110,20 @@ function esc(s) {
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function card(b) {
+function card(b, rank, pos) {
   const [n, t, a, l, m, cover] = b;
+  const badges = searching
+    ? `<span class="rank-badge" aria-hidden="true">${rank}</span>` +
+      (b._tier === 0 ? '<span class="exact-badge">کره</span>' : "")
+    : "";
+  const cls = "card" + (searching && b._tier === 0 ? " exact" : "");
+  const style = searching
+    ? ` style="--d:${Math.min(pos || 0, 14) * 35}ms"` : "";
   const coverHtml = cover
     ? `<img class="cover cover-loading" loading="lazy" src="covers/${n}.jpg" alt="" onload="this.classList.remove('cover-loading')" onerror="this.classList.remove('cover-loading')">`
     : `<div class="cover-fallback">${esc(t)}</div>`;
-  return `<a class="card" href="${CHANNEL}${m}" target="_blank" rel="noopener">
+  return `<a class="${cls}"${style} href="${CHANNEL}${m}" target="_blank" rel="noopener">
+    ${badges}
     ${coverHtml}
     <div class="card-body">
       <span class="book-num">کتاب نمبر ${n}</span>
@@ -137,9 +146,11 @@ let orbitBatch = 0, prismBatch = 0;
 function stageBooks(count, batch) {
   const pool = view.slice(0, Math.max(shown, count));
   if (!pool.length) return [];
-  const withCover = pool.filter((b) => b[5]);
-  const rest = pool.filter((b) => !b[5]);
-  const ordered = withCover.concat(rest);
+  /* Searching: keep the organised result order exactly (exact book
+     first, volumes in order) — never shuffle cover books ahead.
+     Browsing newest: covers first so both stages look natural. */
+  const ordered = searching ? pool
+    : pool.filter((b) => b[5]).concat(pool.filter((b) => !b[5]));
   const start = (batch * count) % ordered.length;
   const out = [];
   for (let i = 0; i < Math.min(count, ordered.length); i++)
@@ -325,16 +336,26 @@ window.addEventListener("resize", () => { renderPrism(); });
 
 function render(reset) {
   if (reset) { shown = 0; els.results.innerHTML = ""; }
+  const start = shown;
   const slice = view.slice(shown, shown + PAGE);
-  els.results.insertAdjacentHTML("beforeend", slice.map(card).join(""));
+  els.results.insertAdjacentHTML("beforeend",
+    slice.map((b, i) => card(b, start + i + 1, i)).join(""));
   shown += slice.length;
   els.more.hidden = shown >= view.length;
   els.notfound.hidden = view.length > 0;
-  renderOrbit();
-  renderPrism();
+  if (reset) {
+    /* A stage with only a book or two circling looks broken;
+       in search it shows only when there are enough results. */
+    if (els.orbit) els.orbit.hidden = searching && view.length < 6;
+    if (els.prism) els.prism.hidden = searching && view.length < 5;
+    if (!els.orbit || !els.orbit.hidden) renderOrbit();
+    if (!els.prism || !els.prism.hidden) renderPrism();
+  }
 }
 
 function showNewest() {
+  searching = false;
+  document.body.classList.remove("searching");
   orbitBatch = 0; prismBatch = 0;
   view = meta.newest;
   els.heading.textContent = "نوي کتابونه";
@@ -373,18 +394,98 @@ function loadShards() {
   return loadingShards;
 }
 
-function score(b, q, tokens) {
-  let s = 0;
-  if (b._t === q) s = 100;
-  else if (b._t.startsWith(q)) s = 80;
-  else if (tokens.every((tk) => b._t.includes(tk))) s = 60;
-  else if (b._t.includes(q)) s = 50;
-  if (b._a) {
-    if (b._a === q) s = Math.max(s, 45);
-    else if (tokens.every((tk) => b._a.includes(tk))) s = Math.max(s, 40);
-    else if (b._a.includes(q)) s = Math.max(s, 30);
+/* ---------- organised search order ----------
+   ۱ کره نوم  ۲ نوم په همدې پیل  ۳ کره لیکوال  ۴ نوم کې ټوله جمله
+   ۵ د نوم ټول ټکي  ۶ لیکوال په همدې پیل/ټول ټکي  ۷ لیکوال کې
+   ۸ نوم+لیکوال ګډ ټکي. Within a tier the closest (shortest)
+   title comes first, and a volume set stays together in volume
+   order (لومړی، دویم، دریم...) instead of newest-first. */
+const ORDINALS = {
+  "لومړی": 1, "لومړي": 1, "اول": 1, "اوله": 1, "الأول": 1, "الاول": 1,
+  "دویم": 2, "دوهم": 2, "دوم": 2, "دویمه": 2, "الثانی": 2, "الثاني": 2,
+  "دریم": 3, "درېم": 3, "سوم": 3, "الثالث": 3, "څلورم": 4, "چهارم": 4, "الرابع": 4,
+  "پنځم": 5, "پنجم": 5, "الخامس": 5, "شپږم": 6, "ششم": 6, "السادس": 6,
+  "اووم": 7, "هفتم": 7, "السابع": 7, "اتم": 8, "هشتم": 8, "الثامن": 8,
+  "نهم": 9, "التاسع": 9, "لسم": 10, "دهم": 10, "العاشر": 10,
+  "یوولسم": 11, "یازدهم": 11, "دوولسم": 12, "دوازدهم": 12,
+};
+const VOL_WORD = "(?:ټوک|المجلد|مجلد|جلد|برخه|الجزء|جزء|قسم|vol(?:ume)?\.?|part)";
+function foldDigits(s) {
+  return String(s)
+    .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+}
+function volInfo(b) {
+  if (b._base !== undefined) return b;
+  const t = foldDigits(b[1] || "").toLowerCase();
+  const ord = Object.keys(ORDINALS).join("|");
+  let m = t.match(new RegExp(VOL_WORD + "\\s*[:\\-–]?\\s*(\\d{1,3}|" + ord + ")(?![\\p{L}\\d])", "u"))
+       || t.match(new RegExp("(?:^|[^\\p{L}\\d])(" + ord + ")\\s*" + VOL_WORD + "(?![\\p{L}\\d])", "u"))
+       || t.match(/[\(\[]\s*(\d{1,3})\s*[\)\]]\s*$/)
+       || t.match(/\s[-–]\s*(\d{1,3})\s*$/)
+       || t.match(/\s(\d{1,3})\s*$/)
+       || t.match(new RegExp("\\s(" + ord + ")\\s*$"));
+  if (m) {
+    b._vol = /^\d+$/.test(m[1]) ? +m[1] : (ORDINALS[m[1]] || null);
+    b._base = norm((t.slice(0, m.index) + " " +
+                   t.slice(m.index + m[0].length))
+                   .replace(new RegExp("\\s(?:" + ord + ")\\s*$"), ""))
+              .replace(/[()\[\]{}«»"':؛،.\-–—]/g, "") || b._t;
+  } else {
+    b._vol = null;
+    b._base = b._t;
   }
-  return s;
+  return b;
+}
+function tierOf(b, q, tokens) {
+  const t = b._t, a = b._a;
+  if (/^\d+$/.test(q) && b[0] === +q) return [-1, 0];
+  if (t === q) return [0, 0];
+  if (t.startsWith(q)) return [1, t.length - q.length];
+  if (a && a === q) return [2, 0];
+  if (t.includes(q)) return [3, t.length - q.length];
+  if (tokens.length > 1 && tokens.every((tk) => t.includes(tk)))
+    return [4, t.length - q.length];
+  if (a && a.startsWith(q)) return [5, a.length - q.length];
+  if (a && (a.includes(q) ||
+      (tokens.length > 1 && tokens.every((tk) => a.includes(tk)))))
+    return [6, a.length - q.length];
+  if (tokens.length > 1 &&
+      tokens.every((tk) => t.includes(tk) || (a && a.includes(tk)))) {
+    const inTitle = tokens.filter((tk) => t.includes(tk))
+      .reduce((n, tk) => n + tk.length, 0);
+    return [4, Math.max(0, t.length - inTitle)];
+  }
+  return null;
+}
+function organise(hits, qlen) {
+  /* a volume set travels together at its best member's place */
+  const groups = new Map();
+  for (const h of hits) {
+    if (h.b._vol && h.tier <= 4)
+      h.close = Math.max(0, h.b._base.length - (qlen || 0));
+    const g = groups.get(h.b._base);
+    if (!g) groups.set(h.b._base, { tier: h.tier, close: h.close });
+    else {
+      if (h.tier < g.tier) { g.tier = h.tier; g.close = h.close; }
+      else if (h.tier === g.tier) g.close = Math.min(g.close, h.close);
+    }
+  }
+  for (const h of hits) {
+    const g = groups.get(h.b._base);
+    h.gTier = g.tier; h.gClose = g.close;
+    h.b._tier = h.tier;
+  }
+  hits.sort((x, y) =>
+    x.gTier - y.gTier ||
+    x.gClose - y.gClose ||
+    (x.b._base < y.b._base ? -1 : x.b._base > y.b._base ? 1 : 0) ||
+    (x.b._vol || 0) - (y.b._vol || 0) ||
+    x.tier - y.tier ||
+    x.close - y.close ||
+    (y.b[5] || 0) - (x.b[5] || 0) ||
+    y.b[0] - x.b[0]);
+  return hits.map((h) => h.b);
 }
 
 async function search(raw) {
@@ -398,18 +499,23 @@ async function search(raw) {
   const tokens = raw.trim().split(/\s+/).map(norm).filter(Boolean);
   const hits = [];
   for (const b of books) {
-    const s = score(b, q, tokens.length ? tokens : [q]);
-    if (s > 0) hits.push([s, b]);
+    const r = tierOf(b, q, tokens.length ? tokens : [q]);
+    if (r) hits.push({ b: volInfo(b), tier: r[0], close: r[1] });
   }
-  hits.sort((x, y) => y[0] - x[0] || y[1][0] - x[1][0]);
+  const entering = !searching;
+  searching = true;
+  document.body.classList.add("searching");
   orbitBatch = 0; prismBatch = 0;
-  view = hits.map((h) => h[1]);
-  els.heading.textContent = "د پلټنې پایلې";
+  view = organise(hits, q.length);
+  els.heading.textContent = "د لټون پایلې";
   els.status.removeAttribute("aria-label");
   els.status.textContent = view.length
     ? view.length.toLocaleString("en") + " کتابونه وموندل شول"
     : "";
   render(true);
+  if (entering && view.length && els.heading.getBoundingClientRect().top > innerHeight * 0.6)
+    els.heading.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth",
+                                 block: "start" });
   } finally { hideLoader(); }
 }
 

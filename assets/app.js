@@ -263,8 +263,8 @@ function renderPrism() {
       style="transform:rotateY(${(360 / books.length) * i}deg) translateZ(${tz}px)">
       ${coverImg(b, "prism-fallback")}
       <span class="prism-glass" aria-hidden="true"></span>
+      <span class="prism-num">کتاب نمبر ${n}</span>
       <span class="prism-info">
-        <span class="prism-num">کتاب نمبر ${n}</span>
         <h3 class="prism-title">${esc(t)}</h3>
         ${meta ? `<p class="prism-meta">${esc(meta)}</p>` : ""}
       </span></a>`;

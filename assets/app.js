@@ -5,6 +5,17 @@
    Entry format: [number, title, author, language, message_id, cover] */
 
 const CHANNEL = "https://t.me/kitaaboona_ka_daryaaboona/";
+/* Direct download mirror (2027-01-01): uploaded books download
+   straight from the catalogue, no Telegram needed. Path is
+   organised by catalogue number, 1000 books per folder. */
+const HF_BOOKS =
+  "https://huggingface.co/datasets/muheebrahman/kitaaboona-books/resolve/main/";
+function downloadUrl(n) {
+  const start = Math.floor((n - 1) / 1000) * 1000 + 1;
+  const pad = (x) => String(x).padStart(6, "0");
+  return HF_BOOKS + "books/" + pad(start) + "-" + pad(start + 999) +
+    "/" + n + ".pdf?download=true";
+}
 const PAGE = 60;
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -111,7 +122,7 @@ function esc(s) {
 }
 
 function card(b, rank, pos) {
-  const [n, t, a, l, m, cover] = b;
+  const [n, t, a, l, m, cover, dl] = b;
   const badges = searching
     ? `<span class="rank-badge" aria-hidden="true">${rank}</span>` +
       (b._tier === 0 ? '<span class="exact-badge">کره</span>' : "")
@@ -122,8 +133,14 @@ function card(b, rank, pos) {
   const coverHtml = cover
     ? `<img class="cover cover-loading" loading="lazy" src="covers/${n}.jpg" alt="" onload="this.classList.remove('cover-loading')" onerror="this.classList.remove('cover-loading')">`
     : `<div class="cover-fallback">${esc(t)}</div>`;
-  return `<a class="${cls}"${style} href="${CHANNEL}${m}" target="_blank" rel="noopener">
+  const dlBtn = dl
+    ? `<a class="download-btn" href="${downloadUrl(n)}"
+         aria-label="ډاونلوډ ${esc(t)}">
+         <span class="download-icon" aria-hidden="true">↓</span>ډاونلوډ</a>`
+    : "";
+  return `<article class="${cls}"${style}>
     ${badges}
+    <a class="card-main" href="${CHANNEL}${m}" target="_blank" rel="noopener">
     ${coverHtml}
     <div class="card-body">
       <span class="book-num">کتاب نمبر ${n}</span>
@@ -133,7 +150,9 @@ function card(b, rank, pos) {
         ${l ? `<p class="book-language">ژبه: ${esc(l)}</p>` : ""}
       </div>` : ""}
     </div>
-  </a>`;
+    </a>
+    ${dlBtn}
+  </article>`;
 }
 
 /* ---------- مدارونه + شیشه‌يي برج (owner's two models) ----------

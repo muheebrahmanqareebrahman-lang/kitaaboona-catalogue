@@ -716,3 +716,22 @@ body.searching .card.exact{
 body.searching .card{animation:card-in .45s ease both;animation-delay:var(--d,0ms)}
 @media (prefers-reduced-motion:reduce){
   body.searching .card{animation:none}}
+
+/* ---------- direct download button (2027-01-01) ----------
+   Uploaded books download straight from the catalogue;
+   the card itself still opens the book in the channel. */
+.card-main{display:flex;flex-direction:column;flex:1;
+  text-decoration:none;color:inherit;cursor:pointer}
+.download-btn{
+  display:flex;align-items:center;justify-content:center;gap:.45rem;
+  margin:0 .85rem .9rem;padding:.5rem 1rem;border-radius:999px;
+  background:linear-gradient(160deg,#256f49,#174c31);
+  color:#f2f7f3;font-weight:800;font-size:.95rem;line-height:1.6;
+  text-decoration:none;border:1px solid rgba(165,221,133,.45);
+  box-shadow:0 6px 16px rgba(0,0,0,.30);
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.download-btn:hover{transform:translateY(-2px);
+  background:linear-gradient(160deg,#2d8457,#1d5c3d);
+  box-shadow:0 10px 22px rgba(0,0,0,.38)}
+.download-btn:active{transform:translateY(0)}
+.download-icon{font-size:1.05rem;line-height:1}
